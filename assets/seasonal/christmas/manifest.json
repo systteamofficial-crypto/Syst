@@ -1,0 +1,696 @@
+{
+  "schemaVersion": 1,
+  "colorSpace": "sRGB",
+  "dataColorSpace": "linear",
+  "uvOrigin": "top-left",
+  "depthConvention": "0=far, 1=near (relative per asset)",
+  "surfaceChannels": {
+    "R": "depth",
+    "G": "normalX encoded [-1,1]",
+    "B": "normalY encoded [-1,1], up positive"
+  },
+  "normalZ": "sqrt(max(0,1-x*x-y*y))",
+  "dissolve": "grayscale threshold; dark disappears first; combine with color alpha",
+  "opticsChannels": {
+    "R": "estimated transmission",
+    "G": "estimated baked highlight",
+    "B": "estimated thickness"
+  },
+  "assets": [
+    {
+      "id": "santa-pop-art",
+      "kind": "santa",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceSha256": "ca0aa7bde8cc3f0cf0c522b5324e6b4fe90a22ea9730e139ed9359acb3d408a3",
+      "sourceContentBounds": [
+        119,
+        9,
+        1118,
+        1243
+      ],
+      "padding": 56,
+      "canvasSize": [
+        1366,
+        1366
+      ],
+      "colorSize": [
+        1366,
+        1366
+      ],
+      "mapSize": [
+        512,
+        512
+      ],
+      "uvContentBounds": [
+        0.1281112737920937,
+        0.04758418740849195,
+        0.8594436310395315,
+        0.9509516837481699
+      ],
+      "sourceUvRect": [
+        0.040995607613469986,
+        0.040995607613469986,
+        0.95900439238653,
+        0.95900439238653
+      ],
+      "depthMethod": "procedural-santa",
+      "alphaStats": {
+        "zeroFraction": 0.45298,
+        "nearOpaqueFraction": 0.50216,
+        "semiTransparentFraction": 0.04485
+      },
+      "files": {
+        "color": {
+          "url": "santa-pop-art/color.webp",
+          "bytes": 1724840,
+          "sha256": "6ed5fbe559d7b412402159ea1332c952d5e38c2c7ef471eb1656170374ca21cd"
+        },
+        "dissolve": {
+          "url": "santa-pop-art/dissolve.png",
+          "bytes": 40947,
+          "sha256": "f166122c30da97cbbde2f2daf1ef1055a1ad4cd0a4d01ed0e6085348397baa86"
+        },
+        "surface": {
+          "url": "santa-pop-art/surface.png",
+          "bytes": 86106,
+          "sha256": "f378de290811998fbe37e90f7a0ecbda7caabd713f982300e023d1b2d323db84"
+        }
+      }
+    },
+    {
+      "id": "santa-halftone",
+      "kind": "halftone",
+      "sourceSize": [
+        1535,
+        1024
+      ],
+      "sourceSha256": "2ed63bf3042686de8e0b46f5797723edf485bda54d8e439d72ea1a10896a9a15",
+      "sourceContentBounds": [
+        78,
+        0,
+        1013,
+        724
+      ],
+      "padding": 69,
+      "canvasSize": [
+        1673,
+        1162
+      ],
+      "colorSize": [
+        1024,
+        711
+      ],
+      "mapSize": [
+        512,
+        356
+      ],
+      "uvContentBounds": [
+        0.08786610878661087,
+        0.05938037865748709,
+        0.6467423789599522,
+        0.6824440619621343
+      ],
+      "sourceUvRect": [
+        0.041243275552898986,
+        0.05938037865748709,
+        0.958756724447101,
+        0.9406196213425129
+      ],
+      "depthMethod": "procedural-halftone",
+      "alphaStats": {
+        "zeroFraction": 0.76665,
+        "nearOpaqueFraction": 0.06441,
+        "semiTransparentFraction": 0.16894
+      },
+      "files": {
+        "color": {
+          "url": "santa-halftone/color.webp",
+          "bytes": 258340,
+          "sha256": "59e589c04d4cb631fc290c54d9cf3ed3566ddcd6035b6fef423660d61b8bb7cf"
+        },
+        "dissolve": {
+          "url": "santa-halftone/dissolve.png",
+          "bytes": 26349,
+          "sha256": "c6287f33edb966b3a352bea75f8b73641acb0c912df03eceb5001ee04c5ce6d4"
+        },
+        "surface": {
+          "url": "santa-halftone/surface.png",
+          "bytes": 1062,
+          "sha256": "0feb2f50009658c450fb8cd72771514ef9e57e089129c606067abd66b53ecd3a"
+        }
+      }
+    },
+    {
+      "id": "christmas-star",
+      "kind": "star",
+      "sourceSize": [
+        1312,
+        1199
+      ],
+      "sourceSha256": "67b17570d28c1facb667e10123c20b3e8417d326769383c33f369881499720ed",
+      "sourceContentBounds": [
+        28,
+        5,
+        1287,
+        1182
+      ],
+      "padding": 59,
+      "canvasSize": [
+        1430,
+        1317
+      ],
+      "colorSize": [
+        1430,
+        1317
+      ],
+      "mapSize": [
+        512,
+        472
+      ],
+      "uvContentBounds": [
+        0.06083916083916084,
+        0.04859529233105543,
+        0.9412587412587412,
+        0.9422930903568717
+      ],
+      "sourceUvRect": [
+        0.04125874125874126,
+        0.044798785117691725,
+        0.9587412587412587,
+        0.9552012148823082
+      ],
+      "depthMethod": "procedural-star",
+      "alphaStats": {
+        "zeroFraction": 0.5521,
+        "nearOpaqueFraction": 0.43198,
+        "semiTransparentFraction": 0.01592
+      },
+      "files": {
+        "color": {
+          "url": "christmas-star/color.webp",
+          "bytes": 948314,
+          "sha256": "1ad742aa7d2d8cca9cfd53f50846e43d0813c4184a81797bb4ac8b23c3b5eb43"
+        },
+        "dissolve": {
+          "url": "christmas-star/dissolve.png",
+          "bytes": 29274,
+          "sha256": "fedff096728962896a874f93d9df175c22a8ee6dfbf27fb19ca9c40d3c3af000"
+        },
+        "surface": {
+          "url": "christmas-star/surface.png",
+          "bytes": 47592,
+          "sha256": "b9f2186b850444a73a055f9407279dbda7cca2d8a8bfe1644008e4f417343298"
+        },
+        "effects": {
+          "url": "christmas-star/effects.png",
+          "bytes": 120839,
+          "sha256": "2b3e78de748fe8bb86b1dbeafa8269262ba6e3251aee89f44bf97d0d4267b94c"
+        }
+      }
+    },
+    {
+      "id": "christmas-crystal-coupe",
+      "kind": "glass",
+      "sourceSize": [
+        1113,
+        1413
+      ],
+      "sourceSha256": "bbc078a2650258cd8faa2c39987113492dfc6812726a2b6092786c5ce383401b",
+      "sourceContentBounds": [
+        21,
+        12,
+        1092,
+        1396
+      ],
+      "padding": 64,
+      "canvasSize": [
+        1241,
+        1541
+      ],
+      "colorSize": [
+        1237,
+        1536
+      ],
+      "mapSize": [
+        412,
+        512
+      ],
+      "uvContentBounds": [
+        0.0684931506849315,
+        0.04931862426995458,
+        0.9315068493150684,
+        0.9474367293964958
+      ],
+      "sourceUvRect": [
+        0.0515713134568896,
+        0.04153147306943543,
+        0.9484286865431104,
+        0.9584685269305646
+      ],
+      "depthMethod": "procedural-glass",
+      "alphaStats": {
+        "zeroFraction": 0.66504,
+        "nearOpaqueFraction": 0.30601,
+        "semiTransparentFraction": 0.02895
+      },
+      "files": {
+        "color": {
+          "url": "christmas-crystal-coupe/color.webp",
+          "bytes": 1012286,
+          "sha256": "230931c42fd574396c173b5157fef13e5a0e389b722b7161f37c03be1261f669"
+        },
+        "dissolve": {
+          "url": "christmas-crystal-coupe/dissolve.png",
+          "bytes": 24066,
+          "sha256": "b4e19353ca85bd51e08f19205ac9a3339171f3f9b176b4eb866e0a91e9025f52"
+        },
+        "optics": {
+          "url": "christmas-crystal-coupe/optics.png",
+          "bytes": 121366,
+          "sha256": "5a5e875db1eda94af90f83ecea2f8ee6a289f481969c47366a132239a8b34ac8"
+        },
+        "surface": {
+          "url": "christmas-crystal-coupe/surface.png",
+          "bytes": 81392,
+          "sha256": "9f758c9699acc5ddeb528a0a128a1ab92036f5333b4524b66bb6dd8647871603"
+        },
+        "effects": {
+          "url": "christmas-crystal-coupe/effects.png",
+          "bytes": 110900,
+          "sha256": "cf36f219843aba15863c505241c5b1274e9e49d54a55d3b029c68af0c00a397a"
+        }
+      }
+    },
+    {
+      "id": "christmas-golden-liquid",
+      "kind": "liquid",
+      "sourceSize": [
+        1312,
+        1199
+      ],
+      "sourceSha256": "4c2938bbc0546f3acbcaf2c57f030941edf749a39bc3ef1d1bf80b9fa29ae8c4",
+      "sourceContentBounds": [
+        52,
+        64,
+        1283,
+        998
+      ],
+      "padding": 59,
+      "canvasSize": [
+        1430,
+        1317
+      ],
+      "colorSize": [
+        1430,
+        1317
+      ],
+      "mapSize": [
+        512,
+        472
+      ],
+      "uvContentBounds": [
+        0.07762237762237763,
+        0.09339407744874716,
+        0.9384615384615385,
+        0.8025816249050873
+      ],
+      "sourceUvRect": [
+        0.04125874125874126,
+        0.044798785117691725,
+        0.9587412587412587,
+        0.9552012148823082
+      ],
+      "depthMethod": "procedural-liquid",
+      "alphaStats": {
+        "zeroFraction": 0.56219,
+        "nearOpaqueFraction": 0.39607,
+        "semiTransparentFraction": 0.04174
+      },
+      "files": {
+        "color": {
+          "url": "christmas-golden-liquid/color.webp",
+          "bytes": 1198192,
+          "sha256": "9ba1da33b4a0a04cb56e67fc4dc5afee9cc90e48bcf3ea8f25ecf9b3c91cc732"
+        },
+        "dissolve": {
+          "url": "christmas-golden-liquid/dissolve.png",
+          "bytes": 35413,
+          "sha256": "4856908fa593855f9a807598b85e50d03bc0ef5cac805fb080201b0d6951e5d4"
+        },
+        "optics": {
+          "url": "christmas-golden-liquid/optics.png",
+          "bytes": 172276,
+          "sha256": "e8406175ea45ed7734aeb7bb9518cd859fcaf8d31a806e72a066c67cacf8d68b"
+        },
+        "surface": {
+          "url": "christmas-golden-liquid/surface.png",
+          "bytes": 78047,
+          "sha256": "af1fb46e6cb83908c3609ea30e436014eae375cda06e9d6ec5493c3b405b2f93"
+        },
+        "effects": {
+          "url": "christmas-golden-liquid/effects.png",
+          "bytes": 151534,
+          "sha256": "4c95adb895ef759ac181484b052b689fcb49930b2b4866bdfe30588ffe923a12"
+        }
+      }
+    },
+    {
+      "id": "christmas-hero-foreground",
+      "kind": "botanical",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceSha256": "c4cb45bae504ce933ad1d9e67e7c9380d8ff5a683327e9912ea41854bbf43f8d",
+      "sourceContentBounds": [
+        0,
+        13,
+        1241,
+        1254
+      ],
+      "padding": 56,
+      "canvasSize": [
+        1366,
+        1366
+      ],
+      "colorSize": [
+        1366,
+        1366
+      ],
+      "mapSize": [
+        512,
+        512
+      ],
+      "uvContentBounds": [
+        0.040995607613469986,
+        0.050512445095168376,
+        0.9494875549048316,
+        0.95900439238653
+      ],
+      "sourceUvRect": [
+        0.040995607613469986,
+        0.040995607613469986,
+        0.95900439238653,
+        0.95900439238653
+      ],
+      "depthMethod": "procedural-botanical",
+      "alphaStats": {
+        "zeroFraction": 0.46656,
+        "nearOpaqueFraction": 0.40304,
+        "semiTransparentFraction": 0.1304
+      },
+      "files": {
+        "color": {
+          "url": "christmas-hero-foreground/color.webp",
+          "bytes": 1517692,
+          "sha256": "cdf0d66de129afb9b6ccb87cc672c0ec0d0c114b15d9ae5d1a107a75c24b4b3a"
+        },
+        "dissolve": {
+          "url": "christmas-hero-foreground/dissolve.png",
+          "bytes": 46035,
+          "sha256": "b14677bebc3dcf42aa9b6b217e505fb9995fbef57c865c041582ec5dc048cc80"
+        },
+        "dof-soft": {
+          "url": "christmas-hero-foreground/dof-soft.webp",
+          "bytes": 297686,
+          "sha256": "cce6f04d45f874a7f71504f85eee0b6791bedca838c2f26e6f39ce0db13bd412"
+        },
+        "dof-strong": {
+          "url": "christmas-hero-foreground/dof-strong.webp",
+          "bytes": 207494,
+          "sha256": "ba45e8361715cca876f63456e51a4c660194c1f64244345de0f060a88dea2379"
+        },
+        "surface": {
+          "url": "christmas-hero-foreground/surface.png",
+          "bytes": 101933,
+          "sha256": "796586c7f1003bf077ba977c5990a160f1243af6eef19e83a3fbb68ea015cfe8"
+        }
+      }
+    },
+    {
+      "id": "christmas-horizontal-garland",
+      "kind": "botanical",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "sourceSha256": "6556c34cb384532ce0e6577fb8ba1109b6a38866e803922f61e758febcb08429",
+      "sourceContentBounds": [
+        18,
+        59,
+        2150,
+        659
+      ],
+      "padding": 98,
+      "canvasSize": [
+        2368,
+        920
+      ],
+      "colorSize": [
+        1536,
+        597
+      ],
+      "mapSize": [
+        512,
+        199
+      ],
+      "uvContentBounds": [
+        0.048986486486486486,
+        0.17065217391304346,
+        0.9493243243243243,
+        0.8228260869565217
+      ],
+      "sourceUvRect": [
+        0.041385135135135136,
+        0.10652173913043478,
+        0.9586148648648649,
+        0.8934782608695652
+      ],
+      "depthMethod": "procedural-botanical",
+      "alphaStats": {
+        "zeroFraction": 0.56586,
+        "nearOpaqueFraction": 0.2571,
+        "semiTransparentFraction": 0.17704
+      },
+      "files": {
+        "color": {
+          "url": "christmas-horizontal-garland/color.webp",
+          "bytes": 656252,
+          "sha256": "60e2c785393b937fad86b5f8858a78a11ef467e3e488f9cd280164ff7455ac80"
+        },
+        "dissolve": {
+          "url": "christmas-horizontal-garland/dissolve.png",
+          "bytes": 20980,
+          "sha256": "5bfd597292f172b8592f8a65b259e33ae2ad50123fbe923f4558809f387e1b61"
+        },
+        "surface": {
+          "url": "christmas-horizontal-garland/surface.png",
+          "bytes": 61219,
+          "sha256": "e57fa07b8dbee46391fddfcd48711981bb907e60d65db596481a267a53ecfa53"
+        }
+      }
+    },
+    {
+      "id": "christmas-corner-garland",
+      "kind": "botanical",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceSha256": "b7a941710355d2b578e4adea23c3781ed894acd833048cb92c8ba7685fb425e6",
+      "sourceContentBounds": [
+        13,
+        8,
+        1249,
+        1244
+      ],
+      "padding": 56,
+      "canvasSize": [
+        1366,
+        1366
+      ],
+      "colorSize": [
+        1024,
+        1024
+      ],
+      "mapSize": [
+        512,
+        512
+      ],
+      "uvContentBounds": [
+        0.050512445095168376,
+        0.04685212298682284,
+        0.9553440702781845,
+        0.9516837481698389
+      ],
+      "sourceUvRect": [
+        0.040995607613469986,
+        0.040995607613469986,
+        0.95900439238653,
+        0.95900439238653
+      ],
+      "depthMethod": "procedural-botanical",
+      "alphaStats": {
+        "zeroFraction": 0.67039,
+        "nearOpaqueFraction": 0.208,
+        "semiTransparentFraction": 0.12161
+      },
+      "files": {
+        "color": {
+          "url": "christmas-corner-garland/color.webp",
+          "bytes": 660454,
+          "sha256": "3d32c4f83210bc9b3eb09b3aa4a174a89bc89319b7828d15f4861721b9edd89d"
+        },
+        "dissolve": {
+          "url": "christmas-corner-garland/dissolve.png",
+          "bytes": 45684,
+          "sha256": "490bef2a7754a1015dfa58d4348f7af7da99fa18ff092465372779be0581f313"
+        },
+        "surface": {
+          "url": "christmas-corner-garland/surface.png",
+          "bytes": 99825,
+          "sha256": "a0fadf6142f4700baac67c1f4bcf2b2b8f606b27ef64e026e5cdfe6b609e56f0"
+        }
+      }
+    },
+    {
+      "id": "christmas-botanical-sprig",
+      "kind": "botanical",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceSha256": "285f0ed1c70751908c26f90dbc4db20bdd447ef65613fc7e21e10e6c6d59dede",
+      "sourceContentBounds": [
+        66,
+        108,
+        1191,
+        1173
+      ],
+      "padding": 56,
+      "canvasSize": [
+        1366,
+        1366
+      ],
+      "colorSize": [
+        1024,
+        1024
+      ],
+      "mapSize": [
+        512,
+        512
+      ],
+      "uvContentBounds": [
+        0.08931185944363104,
+        0.12005856515373353,
+        0.9128843338213762,
+        0.8997071742313324
+      ],
+      "sourceUvRect": [
+        0.040995607613469986,
+        0.040995607613469986,
+        0.95900439238653,
+        0.95900439238653
+      ],
+      "depthMethod": "procedural-botanical",
+      "alphaStats": {
+        "zeroFraction": 0.61429,
+        "nearOpaqueFraction": 0.26503,
+        "semiTransparentFraction": 0.12068
+      },
+      "files": {
+        "color": {
+          "url": "christmas-botanical-sprig/color.webp",
+          "bytes": 722784,
+          "sha256": "03d2bc19deb45ca5ed63c70ec54fe810c235342b665a938d106d18a7d26dd07e"
+        },
+        "dissolve": {
+          "url": "christmas-botanical-sprig/dissolve.png",
+          "bytes": 48643,
+          "sha256": "c97469963a685e8186baea0caad1b60d3b749c589ee40c735f9aad62e98cf589"
+        },
+        "surface": {
+          "url": "christmas-botanical-sprig/surface.png",
+          "bytes": 109607,
+          "sha256": "9bed9272f8521f801ffcca0ff2b46bb0a728fb47968f1768c4fa565d9fc21acd"
+        }
+      }
+    },
+    {
+      "id": "christmas-satin-ribbon",
+      "kind": "ribbon",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "sourceSha256": "680de81d2aee14bd31fddbbb0f1b5e4a15afed3e09a4ba6cd18b02d59296be75",
+      "sourceContentBounds": [
+        28,
+        87,
+        2149,
+        624
+      ],
+      "padding": 98,
+      "canvasSize": [
+        2368,
+        920
+      ],
+      "colorSize": [
+        1536,
+        597
+      ],
+      "mapSize": [
+        512,
+        199
+      ],
+      "uvContentBounds": [
+        0.05320945945945946,
+        0.20108695652173914,
+        0.948902027027027,
+        0.7847826086956522
+      ],
+      "sourceUvRect": [
+        0.041385135135135136,
+        0.10652173913043478,
+        0.9586148648648649,
+        0.8934782608695652
+      ],
+      "depthMethod": "procedural-ribbon",
+      "alphaStats": {
+        "zeroFraction": 0.74364,
+        "nearOpaqueFraction": 0.23852,
+        "semiTransparentFraction": 0.01784
+      },
+      "files": {
+        "color": {
+          "url": "christmas-satin-ribbon/color.webp",
+          "bytes": 315128,
+          "sha256": "142b30d428244ebaf890b13afe903f6ad71ccd271f62e282006854171e7cdb71"
+        },
+        "dissolve": {
+          "url": "christmas-satin-ribbon/dissolve.png",
+          "bytes": 12993,
+          "sha256": "29536b04044933fc740e7a4c45fd24e839255b5880769fd7c3acf79395b8b38d"
+        },
+        "surface": {
+          "url": "christmas-satin-ribbon/surface.png",
+          "bytes": 53012,
+          "sha256": "54c3043d97c06dda149d39e4fa9febb9e47cff3ce44af1d2a7aa2e867ff2968e"
+        },
+        "effects": {
+          "url": "christmas-satin-ribbon/effects.png",
+          "bytes": 21749,
+          "sha256": "6a035152a9de4ca97481679027508085e8e6f68f07dc495f43dc281751b6b461"
+        }
+      }
+    }
+  ],
+  "effectsChannels": {
+    "R": "estimated specular response (alpha weighted)",
+    "G": "tight blurred highlight mask",
+    "B": "wide blurred highlight mask"
+  }
+}
