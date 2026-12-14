@@ -424,6 +424,12 @@ if (host) {
                 }
             },
             clearSeasonal,
+            warmUp() {
+                if(disposed||contextLost||seasonalFallback)return;
+                resize();if(!lastWidth||!lastHeight)return;
+                if(seasonalScene)seasonalScene.render(reducedMotion?0:elapsed,easedX,easedY,readHeroScroll(),reducedMotion);
+                else {renderer.compile(scene,camera);renderer.render(scene,camera);}
+            },
             setSeasonalFallback(enabled) { seasonalFallback=Boolean(enabled);syncRendering();if(active&&!seasonalFallback)renderFrame(); },
             setDiagnostics(enabled) { diagnostics=Boolean(enabled);resetMetrics();if (diagnostics&&reducedMotion) window.dispatchEvent(new CustomEvent('syst:seasonal-metrics',{detail:{reduced:true}})); },
             setSeasonalEffects(value) { seasonalScene?.setEffects(value); if (active && reducedMotion) renderFrame(); },

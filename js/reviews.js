@@ -145,6 +145,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+        if(window.SystBoot?.pending){window.SystBoot.track('reviews',init());return;}
         const section = $('#avaliacoes');
         if (!section || !('IntersectionObserver' in window)) { init(); return; }
         let started = false;

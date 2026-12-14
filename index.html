@@ -5,6 +5,34 @@
     <meta name="viewport" content="width=980">
     <meta name="theme-color" content="#F5DABF">
 
+    <!-- Critical startup skeleton: independent of external CSS and JavaScript. -->
+    <script>
+    (()=>{const root=document.documentElement;root.dataset.systBoot='loading';window.__systBootDeadline=setTimeout(()=>{if(window.SystBoot){window.SystBoot.finish('timeout');return;}delete root.dataset.systBoot;for(const el of document.querySelectorAll('[data-syst-boot-inert]')){el.inert=false;el.removeAttribute('data-syst-boot-inert');}},25000);})();
+    </script>
+    <style>
+    #syst-boot{display:none;box-sizing:border-box;position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:#f5dabf;color:#173d35;font:600 15px/1.4 system-ui,sans-serif;opacity:1;transition:opacity .28s ease;--boot-block:#c1a89055;--boot-bright:#fff4df99;--boot-dark:var(--season-dark,#092f2c);--boot-green:var(--season-green,#215850)}
+    html[data-syst-boot="loading"] #syst-boot,html[data-syst-boot="revealing"] #syst-boot{display:block}
+    html[data-syst-boot="revealing"] #syst-boot{opacity:0;pointer-events:none}
+    html[data-syst-boot="loading"]{overflow:hidden;scrollbar-gutter:stable}
+    html[data-syst-boot="loading"] body>:is(header,main,footer,.skip){pointer-events:none}
+    #syst-boot *{box-sizing:border-box}
+    .boot-shell{max-width:1280px;width:calc(100% - 80px);margin:auto}
+    .boot-nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .boot-brand,.boot-links,.boot-actions{display:flex;align-items:center;gap:12px}
+    .boot-shape{display:block;border-radius:12px;background:linear-gradient(105deg,transparent 22%,var(--boot-bright) 48%,transparent 74%) 200% 0/240% 100%,var(--boot-block);animation:boot-shimmer 1.8s linear infinite}
+    .boot-brand .boot-shape:first-child{width:42px;height:42px;border-radius:50%}.boot-brand .boot-shape:last-child{width:108px;height:20px}.boot-links .boot-shape{width:58px;height:12px}.boot-nav>.boot-shape{width:86px;height:34px}
+    .boot-hero{background:radial-gradient(ellipse at 73% 39%,var(--boot-green),var(--boot-dark) 76%);overflow:hidden;--boot-block:#f5dfc52a;--boot-bright:#fff0d92e}
+    .boot-hero-grid{min-height:clamp(640px,92svh,980px);display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding-block:70px 125px}
+    .boot-copy{display:grid;gap:15px}.boot-copy>.boot-shape:nth-child(1){width:42%;height:14px;margin-bottom:12px}.boot-copy>.boot-shape:nth-child(2),.boot-copy>.boot-shape:nth-child(3){height:clamp(42px,5vw,76px);width:94%;border-radius:15px}.boot-copy>.boot-shape:nth-child(3){width:75%;margin-bottom:14px}.boot-copy>.boot-shape:nth-child(4),.boot-copy>.boot-shape:nth-child(5){height:16px;width:95%}.boot-copy>.boot-shape:nth-child(5){width:74%}.boot-actions{margin-top:18px}.boot-actions .boot-shape{width:42%;height:54px;border-radius:16px}
+    .boot-art{height:min(49vw,470px);position:relative;display:grid;place-items:center}.boot-art>.boot-shape{position:absolute;width:80%;height:74%;border-radius:36px;transform:rotate(-9deg);border:1px solid #f5dabf33;box-shadow:0 20px 60px #061e1940}.boot-art>.boot-shape:nth-child(2){width:38%;height:38%;left:62%;top:5%;border-radius:50%;transform:none}.boot-art>.boot-shape:nth-child(3){width:35%;height:24%;left:0;bottom:3%;border-radius:26px;transform:rotate(12deg)}
+    .boot-next{padding:38px 0;display:grid;justify-items:center;gap:17px}.boot-next>.boot-shape{width:30%;height:24px}.boot-next>.boot-shape:nth-child(2){width:48%;height:12px}.boot-projects{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:20px}.boot-projects>.boot-shape{height:170px}
+    .boot-status{position:absolute;bottom:clamp(14px,3vh,34px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;white-space:nowrap;padding:11px 16px;background:#102e29;color:#fae9d2;border:1px solid #c9a67780;border-radius:24px;box-shadow:0 8px 28px #071f1e55;font-size:14px}
+    .boot-status button{border:1px solid #fae9d277;border-radius:14px;padding:6px 12px;background:transparent;color:inherit;font:inherit;cursor:pointer}.boot-status button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    @keyframes boot-shimmer{to{background-position:-140% 0}}
+    @media(max-width:820px){.boot-shell{width:calc(100% - 36px)}.boot-links{display:none}.boot-nav{height:64px}.boot-hero-grid{min-height:80svh;grid-template-columns:1fr;gap:25px;padding:54px 0 65px}.boot-art{height:240px}.boot-copy>.boot-shape:nth-child(2),.boot-copy>.boot-shape:nth-child(3){height:42px}.boot-status{max-width:calc(100% - 24px);font-size:12px;gap:10px}}
+    @media(prefers-reduced-motion:reduce){#syst-boot{transition:none}.boot-shape{animation:none}}
+    </style>
+
     <!-- SEO técnico e validação de propriedade -->
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow, max-image-preview:large">
@@ -87,13 +115,23 @@
 <link rel="stylesheet" href="js/seasonal/christmas.css?v=2.0.0">
 <link rel="stylesheet" href="js/vendor/lenis.css">
 <link rel="preload" href="js/vendor/three.min.js" as="script">
+<script defer src="js/seasonal/loading.js?v=2.1.0"></script>
 <script defer src="js/vendor/three.min.js"></script>
-<script defer src="js/three-scene.js?v=2.0.0"></script>
-<script defer src="js/seasonal/preview.js?v=2.0.0"></script>
+<script defer src="js/three-scene.js?v=2.1.0"></script>
+<script defer src="js/seasonal/preview.js?v=2.1.0"></script>
 <script defer src="js/seasonal/syst-time.js?v=2.0.0"></script>
-<script defer src="js/seasonal/seasonal-engine.js?v=2.0.0"></script>
+<script defer src="js/seasonal/seasonal-engine.js?v=2.1.0"></script>
 </head>
-<body><a class="skip" href="#principal">Pular para o conteúdo</a>
+<body>
+    <div id="syst-boot" aria-label="Carregamento do site">
+        <div aria-hidden="true">
+            <div class="boot-shell boot-nav"><div class="boot-brand"><i class="boot-shape"></i><i class="boot-shape"></i></div><div class="boot-links"><i class="boot-shape"></i><i class="boot-shape"></i><i class="boot-shape"></i><i class="boot-shape"></i><i class="boot-shape"></i><i class="boot-shape"></i></div><i class="boot-shape"></i></div>
+            <div class="boot-hero"><div class="boot-shell boot-hero-grid"><div class="boot-copy"><i class="boot-shape"></i><i class="boot-shape"></i><i class="boot-shape"></i><i class="boot-shape"></i><i class="boot-shape"></i><div class="boot-actions"><i class="boot-shape"></i><i class="boot-shape"></i></div></div><div class="boot-art"><i class="boot-shape"></i><i class="boot-shape"></i><i class="boot-shape"></i></div></div></div>
+            <div class="boot-shell boot-next"><i class="boot-shape"></i><i class="boot-shape"></i><div class="boot-projects"><i class="boot-shape"></i><i class="boot-shape"></i></div></div>
+        </div>
+        <div class="boot-status"><span id="syst-boot-message" role="status" aria-live="polite">Preparando a experiência Syst Team…</span><button id="syst-boot-skip" type="button" hidden>Entrar agora</button></div>
+    </div>
+    <a class="skip" href="#principal">Pular para o conteúdo</a>
 
     <!-- 1. CABEÇALHO -->
     <header class="header" id="topo">
@@ -175,7 +213,7 @@
                     <div class="cafeteria-stack" aria-label="Comparação do projeto da cafeteria">
                         <article class="cafeteria-version cafeteria-version-before">
                             <a class="cafeteria-thumb" href="Cafeteria_Antes.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir a versão original da cafeteria">
-                                <img src="assets/Cafeteria_Antes.webp" width="1440" height="718" alt="Prévia do site original da cafeteria" loading="lazy" decoding="async">
+                                <img src="assets/Cafeteria_Antes.webp" width="1440" height="718" alt="Prévia do site original da cafeteria" loading="eager" decoding="async">
                                 <span class="cafeteria-thumb-label">01 · ANTES</span>
                             </a>
                             <div class="cafeteria-version-copy">
@@ -188,7 +226,7 @@
 
                         <article class="cafeteria-version cafeteria-version-after">
                             <a class="cafeteria-thumb" href="Cafeteria_Depois.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir a versão redesenhada da cafeteria">
-                                <img src="assets/Cafeteria_Depois.webp" width="1440" height="714" alt="Prévia do site redesenhado da cafeteria" loading="lazy" decoding="async">
+                                <img src="assets/Cafeteria_Depois.webp" width="1440" height="714" alt="Prévia do site redesenhado da cafeteria" loading="eager" decoding="async">
                                 <span class="cafeteria-thumb-label">02 · DEPOIS</span>
                             </a>
                             <div class="cafeteria-version-copy">
@@ -599,7 +637,7 @@ solution = build_solution(<span class="token-string">"Sua visão"</span>)</code>
                 <div class="about-grid">
                     <div class="card about-card">
                         <div class="about-avatar">
-                            <img loading="lazy" decoding="async" src="https://github.com/ribasdev22.png" alt="Murilo R.">
+                            <img loading="eager" decoding="async" src="https://github.com/ribasdev22.png" alt="Murilo R.">
                         </div>
                         <h3 class="about-name">Murilo R.</h3>
                         <p class="about-role">Desenvolvedor &amp; Código</p>
@@ -609,7 +647,7 @@ solution = build_solution(<span class="token-string">"Sua visão"</span>)</code>
 
                     <div class="card about-card">
                         <div class="about-avatar">
-                            <img loading="lazy" decoding="async" src="assets/Juliano_pfp.webp" width="320" height="320" alt="Juliano S.">
+                            <img loading="eager" decoding="async" src="assets/Juliano_pfp.webp" width="320" height="320" alt="Juliano S.">
                         </div>
                         <h3 class="about-name">Juliano S.</h3>
                         <p class="about-role">Atendimento &amp; Relacionamento</p>
@@ -639,7 +677,7 @@ solution = build_solution(<span class="token-string">"Sua visão"</span>)</code>
                         <div class="contact-options">
                             <button type="button" class="contact-btn phone-copy-btn" id="copy-phone" data-phone="+556792851922" aria-label="Copiar telefone">
                                 <span class="contact-icon">
-                                    <img loading="lazy" decoding="async" src="assets/Whatsapp.webp" width="128" height="123" alt="WhatsApp">
+                                    <img loading="eager" decoding="async" src="assets/Whatsapp.webp" width="128" height="123" alt="WhatsApp">
                                 </span>
                                 <div>
                                     <strong>WhatsApp / Telefone</strong>
@@ -650,7 +688,7 @@ solution = build_solution(<span class="token-string">"Sua visão"</span>)</code>
 
                             <a href="https://www.instagram.com/syst.teamm?rpxt=Y25sMTZlZXExNWQ4" class="contact-btn" target="_blank" rel="noopener noreferrer">
                                 <span class="contact-icon">
-                                    <img loading="lazy" decoding="async" src="assets/Instagram.webp" width="123" height="128" alt="Instagram">
+                                    <img loading="eager" decoding="async" src="assets/Instagram.webp" width="123" height="128" alt="Instagram">
                                 </span>
                                 <div>
                                     <strong>Instagram da Syst Team</strong>
@@ -660,7 +698,7 @@ solution = build_solution(<span class="token-string">"Sua visão"</span>)</code>
 
                             <a href="https://github.com/systteamofficial-crypto" class="contact-btn" target="_blank" rel="noopener noreferrer">
                                 <span class="contact-icon">
-                                    <img loading="lazy" decoding="async" src="assets/Github.webp" width="128" height="128" alt="GitHub">
+                                    <img loading="eager" decoding="async" src="assets/Github.webp" width="128" height="128" alt="GitHub">
                                 </span>
                                 <div>
                                     <strong>GitHub da Syst Team</strong>
@@ -679,7 +717,7 @@ solution = build_solution(<span class="token-string">"Sua visão"</span>)</code>
         <div class="container">
             <div class="footer-top">
                 <a href="#topo" class="logo" aria-label="Início">
-                    <img loading="lazy" decoding="async" data-seasonal-logo src="assets/Syst_Logo.webp" width="384" height="384" alt="Logo" class="logo-image">
+                    <img loading="eager" decoding="async" data-seasonal-logo src="assets/Syst_Logo.webp" width="384" height="384" alt="Logo" class="logo-image">
                     <span class="logo-text">Syst Team</span>
                 </a>
                 <ul class="footer-nav">
@@ -691,7 +729,7 @@ solution = build_solution(<span class="token-string">"Sua visão"</span>)</code>
                     <li><a href="#contato">Contato</a></li>
                 </ul>
             </div>
-            <div class="brand-poster" aria-label="Syst Team"><span aria-hidden="true">Syst</span><img data-seasonal-logo src="assets/Syst_Logo.webp" width="384" height="384" alt="" loading="lazy" decoding="async"><i aria-hidden="true">Team</i></div>
+            <div class="brand-poster" aria-label="Syst Team"><span aria-hidden="true">Syst</span><img data-seasonal-logo src="assets/Syst_Logo.webp" width="384" height="384" alt="" loading="eager" decoding="async"><i aria-hidden="true">Team</i></div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Syst Team. Todos os direitos reservados.</p>
                 <p>Pagamento exclusivo via PIX.</p>
@@ -703,10 +741,10 @@ solution = build_solution(<span class="token-string">"Sua visão"</span>)</code>
     <script defer src="js/vendor/gsap.min.js"></script>
     <script defer src="js/vendor/ScrollTrigger.min.js"></script>
     <script defer src="js/vendor/lenis.min.js"></script>
-    <script defer src="js/motion.js"></script><script defer src="js/glass.js"></script><script defer src="js/quote.js"></script>
-    <script defer src="js/seasonal/loading.js?v=2.0.0"></script>
-    <script defer src="app.js"></script>
-    <script defer src="js/reviews.js"></script>
+    <script defer src="js/motion.js?v=2.1.0"></script><script defer src="js/glass.js"></script><script defer src="js/quote.js"></script>
+    
+    <script defer src="app.js?v=2.1.0"></script>
+    <script defer src="js/reviews.js?v=2.1.0"></script>
     <script>
         // Script para cópia do telefone
         (() => {

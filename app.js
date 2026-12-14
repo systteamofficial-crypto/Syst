@@ -210,22 +210,31 @@
     window.SystAPI = { request: apiRequest, baseUrl: API_BASE_URL };
     window.handleAuthSubmit = handleAuthSubmit;
 
-    document.addEventListener('DOMContentLoaded', async () => {
+    async function initializeAuth() {
         AvatarManager.setupLoginPreview();
         if (document.getElementById('auth-header-container') && Auth.getToken()) {
             // Gravatar is the only homepage use of MD5. Guests never download it.
             const md5Ready = typeof window.md5 === 'function' ? Promise.resolve() : new Promise(resolve => {
                 const script = document.createElement('script');
                 script.src = 'https://cdnjs.cloudflare.com/ajax/libs/blueimp-md5/2.19.0/js/md5.min.js';
-                script.onload = script.onerror = resolve;
+                const timer=setTimeout(()=>{script.remove();resolve();},6000);
+                script.onload = script.onerror = ()=>{clearTimeout(timer);resolve();};
                 document.head.append(script);
             });
             const end=window.SystLoading?.begin(document.getElementById('auth-header-container'),'profile');
             const user = await Auth.restoreSession().finally(()=>end?.());
             renderHeaderAuth(user);
-            if (user) md5Ready.then(() => {
-                if (Auth.getToken() && typeof window.md5 === 'function') renderHeaderAuth(user);
-            });
+            if (user) {
+                const upgradeAvatar = md5Ready.then(() => {
+                    if (Auth.getToken() && typeof window.md5 === 'function') renderHeaderAuth(user);
+                });
+                if(window.SystBoot?.pending)await upgradeAvatar;
+            }
         }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        const task=initializeAuth();
+        if(window.SystBoot?.pending)window.SystBoot.track('auth',task);
+        else task.catch(error=>console.warn('[Syst auth]',error));
     });
 })();
