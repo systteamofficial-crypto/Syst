@@ -12,15 +12,19 @@
 
     async function request(path, options = {}) {
         const headers = new Headers(options.headers || {});
-        const token = sessionStorage.getItem('syst_access_token');
+        const token = options.auth === false ? null : sessionStorage.getItem('syst_access_token');
         if (token) headers.set('Authorization', `Bearer ${token}`);
         if (options.body) headers.set('Content-Type', 'application/json');
 
         const response = await fetch(`${API}${path}`, {
-            ...options, headers, cache: 'no-store', credentials: 'omit'
+            ...options, headers, cache: 'no-store', credentials: 'omit', signal: options.signal || (typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined)
         });
         const body = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(body?.error?.message || 'Não foi possível carregar as avaliações.');
+        if (!response.ok) {
+            const error = new Error(body?.error?.message || 'Não foi possível carregar as avaliações.');
+            error.status = response.status;
+            throw error;
+        }
         return body;
     }
 
@@ -81,6 +85,7 @@
 
     async function init() {
         if (!$('#reviews-list')) return;
+        const endList=window.SystLoading?.begin($('#reviews-list'),'reviews');
         try {
             const result = await request('/reviews', { auth: false });
             renderReviews(result.data || []);
@@ -88,7 +93,7 @@
         } catch (error) {
             $('#reviews-list').innerHTML = `<p class="reviews-empty">${escapeHTML(error.message)}</p>`;
             $('#reviews-count').textContent = 'Não foi possível consultar agora';
-        }
+        } finally {endList?.();}
 
         const token = sessionStorage.getItem('syst_access_token');
         const authPrompt = $('#review-auth-prompt');
@@ -97,6 +102,7 @@
 
         authPrompt.hidden = true;
         form.hidden = false;
+        const endForm=window.SystLoading?.begin(form,'form');
         try {
             const mine = await request('/reviews/mine');
             if (mine.data) showMyReview(mine.data);
@@ -110,7 +116,7 @@
                 return;
             }
             if (error.message) setFeedback(error.message, true);
-        }
+        } finally {endForm?.();}
 
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
@@ -138,5 +144,23 @@
         });
     }
 
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', () => {
+        const section = $('#avaliacoes');
+        if (!section || !('IntersectionObserver' in window)) { init(); return; }
+        let started = false;
+        const start = () => {
+            if (started) return;
+            started = true;
+            observer.disconnect();
+            init();
+        };
+        const observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) start();
+        }, { rootMargin: '1000px 0px' });
+        observer.observe(section);
+        // Direct links and keyboard navigation must never wait for the observer.
+        if (location.hash === '#avaliacoes') start();
+        section.addEventListener('focusin', start, { once:true });
+        document.querySelectorAll('a[href="#avaliacoes"]').forEach(link => link.addEventListener('click', start, {once:true}));
+    });
 })();

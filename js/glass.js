@@ -17,6 +17,7 @@
     parent.append(node);
     return node;
   }
+  const maps = new Map();
   buttons.forEach((button,i) => {
     const id = 'syst-lens-' + i;
     const filter = primitive(defs,'filter',{id,x:0,y:0,width:'100%',height:'100%','color-interpolation-filters':'sRGB'});
@@ -25,9 +26,17 @@
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    let lastSize = "";
     const observer = new ResizeObserver(() => {
       const w = button.offsetWidth, h = button.offsetHeight;
-      if (!w || !h || (canvas.width === w && canvas.height === h)) return;
+      const size = `${w}x${h}`;
+      if (!w || !h || lastSize === size) return;
+      lastSize = size;
+      const apply = (url) => {
+        map.setAttribute('href',url);
+        button.style.setProperty('--glass-optics','url(#'+id+') blur(1.4px) saturate(1.22)');
+      };
+      if (maps.has(size)) { apply(maps.get(size)); return; }
       canvas.width = w; canvas.height = h;
       const pixels = ctx.createImageData(w,h);
       const radius = Math.min(16,h/2,w/2);
@@ -42,8 +51,11 @@
         pixels.data[j+3]=255;
       }
       ctx.putImageData(pixels,0,0);
-      map.setAttribute('href',canvas.toDataURL());
-      button.style.setProperty('--glass-optics','url(#'+id+') blur(1.4px) saturate(1.22)');
+      const url = canvas.toDataURL();
+      if (maps.size >= 12) maps.delete(maps.keys().next().value);
+      maps.set(size,url);
+      apply(url);
+      canvas.width = canvas.height = 1;
     });
     observer.observe(button);
   });

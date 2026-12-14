@@ -1,0 +1,64 @@
+{
+  "assets": [
+    {
+      "id": "santa-pop-art",
+      "file": "santa-pop-art.png",
+      "kind": "santa",
+      "maxColor": 1536
+    },
+    {
+      "id": "santa-halftone",
+      "file": "santa-halftone.png",
+      "kind": "halftone",
+      "maxColor": 1024
+    },
+    {
+      "id": "christmas-star",
+      "file": "christmas-star.png",
+      "kind": "star",
+      "maxColor": 1536
+    },
+    {
+      "id": "christmas-crystal-coupe",
+      "file": "christmas-crystal-coupe.png",
+      "kind": "glass",
+      "maxColor": 1536
+    },
+    {
+      "id": "christmas-golden-liquid",
+      "file": "christmas-golden-liquid.png",
+      "kind": "liquid",
+      "maxColor": 1536
+    },
+    {
+      "id": "christmas-hero-foreground",
+      "file": "christmas-hero-foreground.png",
+      "kind": "botanical",
+      "maxColor": 1536
+    },
+    {
+      "id": "christmas-horizontal-garland",
+      "file": "christmas-horizontal-garland.png",
+      "kind": "botanical",
+      "maxColor": 1536
+    },
+    {
+      "id": "christmas-corner-garland",
+      "file": "christmas-corner-garland.png",
+      "kind": "botanical",
+      "maxColor": 1024
+    },
+    {
+      "id": "christmas-botanical-sprig",
+      "file": "christmas-botanical-sprig.png",
+      "kind": "botanical",
+      "maxColor": 1024
+    },
+    {
+      "id": "christmas-satin-ribbon",
+      "file": "christmas-satin-ribbon.png",
+      "kind": "ribbon",
+      "maxColor": 1536
+    }
+  ]
+}

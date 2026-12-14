@@ -11,7 +11,7 @@
         document.documentElement.classList.add('js-motion');
 
         // One shared Lenis instance, driven by GSAP's ticker.
-        if (!reducedMotion && window.Lenis) {
+        if (!reducedMotion && window.Lenis && window.matchMedia('(any-pointer: fine)').matches) {
             lenis = new window.Lenis({
                 autoRaf: false,
                 duration: 1.05,
@@ -22,7 +22,13 @@
             });
 
             lenis.on('scroll', ScrollTrigger.update);
-            gsap.ticker.add((time) => lenis.raf(time * 1000));
+            const tickLenis = (time) => lenis.raf(time * 1000);
+            gsap.ticker.add(tickLenis);
+            window.addEventListener('pagehide', (event) => {
+                if (event.persisted) return;
+                gsap.ticker.remove(tickLenis);
+                lenis.destroy();
+            });
             gsap.ticker.lagSmoothing(0);
             window.systLenis = lenis;
         }
@@ -129,7 +135,7 @@
             }
 
             const headerBar = document.querySelector('.header');
-            if (headerBar) {
+            if (headerBar && !document.querySelector('.hero .stage')) {
                 const updateHeader = () => headerBar.classList.toggle('is-scrolled', window.scrollY > 12);
                 updateHeader();
                 window.addEventListener('scroll', updateHeader, { passive: true });
@@ -139,7 +145,7 @@
             if (authCard) gsap.from(authCard, { y: 22, opacity: 0, duration: 0.7, ease: 'power3.out' });
         }
 
-        window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+        // ScrollTrigger already refreshes itself on load and resize.
     }
 
     // Mobile navigation works independently of animation libraries.
@@ -166,7 +172,4 @@
         });
     }
 
-    window.addEventListener('pagehide', () => {
-        if (lenis) lenis.destroy();
-    }, { once: true });
 })();
