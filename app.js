@@ -33,7 +33,8 @@
                 ...options,
                 headers,
                 cache: 'no-store',
-                credentials: 'omit'
+                credentials: 'omit',
+                signal: options.signal || (typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined)
             });
         } catch {
             throw new Error('Não foi possível conectar à Syst API. Verifique sua conexão e tente novamente.');
@@ -75,7 +76,7 @@
                 sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(result.data.user));
                 return result.data.user;
             } catch (error) {
-                if (error.status === 401 || error.status === 403) this.clearSession();
+                if (error.status === 401 || error.status === 403) { this.clearSession(); return null; }
                 // Keep the cached header during temporary network/API outages; protected actions still require the server.
                 return this.getUser() || cachedUser;
             }
@@ -211,9 +212,20 @@
 
     document.addEventListener('DOMContentLoaded', async () => {
         AvatarManager.setupLoginPreview();
-        if (document.getElementById('auth-header-container')) {
-            const user = await Auth.restoreSession();
+        if (document.getElementById('auth-header-container') && Auth.getToken()) {
+            // Gravatar is the only homepage use of MD5. Guests never download it.
+            const md5Ready = typeof window.md5 === 'function' ? Promise.resolve() : new Promise(resolve => {
+                const script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/blueimp-md5/2.19.0/js/md5.min.js';
+                script.onload = script.onerror = resolve;
+                document.head.append(script);
+            });
+            const end=window.SystLoading?.begin(document.getElementById('auth-header-container'),'profile');
+            const user = await Auth.restoreSession().finally(()=>end?.());
             renderHeaderAuth(user);
+            if (user) md5Ready.then(() => {
+                if (Auth.getToken() && typeof window.md5 === 'function') renderHeaderAuth(user);
+            });
         }
     });
 })();
