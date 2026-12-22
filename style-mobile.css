@@ -685,6 +685,8 @@ ul {
 
 .price-tag {
   display: flex;
+  flex-wrap: wrap;
+  row-gap: 4px;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -709,7 +711,7 @@ ul {
   font-size: 21px;
   font-weight: 800;
   letter-spacing: -.06em;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .service-desc {
