@@ -57,7 +57,10 @@
         const stars = $('#reviews-summary-stars');
         const count = $('#reviews-count');
         if (average) average.textContent = Number(meta.averageRating || 0).toFixed(1).replace('.', ',');
-        if (stars) stars.textContent = meta.total ? '★'.repeat(Math.round(meta.averageRating)) + '☆'.repeat(5 - Math.round(meta.averageRating)) : '☆☆☆☆☆';
+        if (stars) {
+            stars.textContent = meta.total ? '★'.repeat(Math.round(meta.averageRating)) + '☆'.repeat(5 - Math.round(meta.averageRating)) : '☆☆☆☆☆';
+            stars.setAttribute('aria-label', meta.total ? `Nota média: ${Number(meta.averageRating).toFixed(1)} de 5 estrelas` : 'Sem avaliações');
+        }
         if (count) count.textContent = `${meta.total || 0} ${meta.total === 1 ? 'avaliação publicada' : 'avaliações publicadas'}`;
     }
 
@@ -83,18 +86,40 @@
         if (submit) submit.textContent = 'Atualizar avaliação';
     }
 
-    async function init() {
-        if (!$('#reviews-list')) return;
-        const endList=window.SystLoading?.begin($('#reviews-list'),'reviews');
+    let publicLoading = false;
+    let initialSkeleton = '';
+    async function loadPublicReviews() {
+        const list = $('#reviews-list');
+        const summary = $('#reviews-summary');
+        if (!list || publicLoading) return;
+        publicLoading = true;
+        if (!initialSkeleton) initialSkeleton = list.innerHTML;
+        list.innerHTML = initialSkeleton;
+        list.setAttribute('aria-busy', 'true');
+        summary?.setAttribute('aria-busy', 'true');
+        $('#reviews-average').textContent = '—';
+        $('#reviews-summary-stars').textContent = '☆☆☆☆☆';
+        $('#reviews-summary-stars').setAttribute('aria-label', 'Carregando nota média');
+        $('#reviews-count').textContent = 'Carregando avaliações...';
         try {
-            const result = await request('/reviews', { auth: false });
-            renderReviews(result.data || []);
+            const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(60000) : undefined;
+            const result = await request('/reviews', { auth: false, signal });
+            if (!Array.isArray(result.data)) throw new Error('Resposta inválida de avaliações.');
+            renderReviews(result.data);
             updateSummary(result.meta || {});
-        } catch (error) {
-            $('#reviews-list').innerHTML = `<p class="reviews-empty">${escapeHTML(error.message)}</p>`;
+        } catch {
+            list.innerHTML = '<div class="reviews-empty reviews-load-error"><p>Não foi possível carregar as avaliações agora.</p><button type="button" class="btn btn-outline" id="reviews-retry">Tentar novamente</button></div>';
+            $('#reviews-retry')?.addEventListener('click', loadPublicReviews, { once: true });
+            $('#reviews-summary-stars').setAttribute('aria-label', 'Nota média indisponível');
             $('#reviews-count').textContent = 'Não foi possível consultar agora';
-        } finally {endList?.();}
+        } finally {
+            publicLoading = false;
+            list.removeAttribute('aria-busy');
+            summary?.removeAttribute('aria-busy');
+        }
+    }
 
+    async function initReviewForm() {
         const token = sessionStorage.getItem('syst_access_token');
         const authPrompt = $('#review-auth-prompt');
         const form = $('#review-form');
@@ -103,6 +128,8 @@
         authPrompt.hidden = true;
         form.hidden = false;
         const endForm=window.SystLoading?.begin(form,'form');
+        const initialSubmit = $('#review-submit');
+        if (initialSubmit) initialSubmit.disabled = true;
         try {
             const mine = await request('/reviews/mine');
             if (mine.data) showMyReview(mine.data);
@@ -116,7 +143,10 @@
                 return;
             }
             if (error.message) setFeedback(error.message, true);
-        } finally {endForm?.();}
+        } finally {
+            endForm?.();
+            if (initialSubmit) initialSubmit.disabled = false;
+        }
 
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
@@ -145,23 +175,8 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-        if(window.SystBoot?.pending){window.SystBoot.track('reviews',init());return;}
-        const section = $('#avaliacoes');
-        if (!section || !('IntersectionObserver' in window)) { init(); return; }
-        let started = false;
-        const start = () => {
-            if (started) return;
-            started = true;
-            observer.disconnect();
-            init();
-        };
-        const observer = new IntersectionObserver(entries => {
-            if (entries.some(entry => entry.isIntersecting)) start();
-        }, { rootMargin: '1000px 0px' });
-        observer.observe(section);
-        // Direct links and keyboard navigation must never wait for the observer.
-        if (location.hash === '#avaliacoes') start();
-        section.addEventListener('focusin', start, { once:true });
-        document.querySelectorAll('a[href="#avaliacoes"]').forEach(link => link.addEventListener('click', start, {once:true}));
-    });
+        // Start independent requests in the background; never gate navigation or first paint.
+        void loadPublicReviews();
+        initReviewForm().catch(error => console.warn('[Syst reviews]', error));
+    }, { once: true });
 })();

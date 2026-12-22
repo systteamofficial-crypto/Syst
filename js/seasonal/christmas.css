@@ -120,3 +120,32 @@ html[data-seasonal] [data-syst-loading]{--sk-base:color-mix(in srgb,var(--season
 
 .reviews-list{min-height:128px}
 html[data-seasonal="christmas"][data-seasonal-phase="reveillon"] .hero .stage{background:radial-gradient(ellipse at 75% 25%,rgb(255 219 158 / calc(var(--season-warmth)*.34)),transparent 45%),radial-gradient(ellipse at 80% 42%,rgb(214 170 96 / var(--season-red-strength)),transparent 53%),linear-gradient(135deg,var(--season-dark),var(--season-green))}
+
+/* Reviews are the only initial data-dependent skeleton; the rest of the site is interactive. */
+#reviews-summary[aria-busy="true"] :is(.reviews-average,.reviews-stars,.reviews-count),
+.review-skeleton-card span {
+  color: transparent;
+  border-radius: 7px;
+  background: linear-gradient(105deg,transparent 22%,#fff5e5 49%,transparent 75%) 200% 0/250% 100%,#e4d5bd;
+  animation: syst-shimmer 1.8s linear infinite;
+}
+.review-skeleton-card {
+  display: grid;
+  align-content: center;
+  gap: 13px;
+  min-height: 150px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 18px;
+  background: rgba(255,250,243,.36);
+}
+.review-skeleton-card span {display:block;height:13px;width:100%}
+.review-skeleton-card span:first-child {width:42%;height:16px}
+.review-skeleton-card span:nth-child(3) {width:82%}
+.review-skeleton-card span:last-child {width:34%;height:11px}
+.reviews-load-error {grid-column:1/-1}
+.reviews-load-error .btn {margin-top:12px}
+@media(prefers-reduced-motion:reduce){
+  #reviews-summary[aria-busy="true"] :is(.reviews-average,.reviews-stars,.reviews-count),
+  .review-skeleton-card span {animation:none}
+}

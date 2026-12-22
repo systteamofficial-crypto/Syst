@@ -221,20 +221,16 @@
                 script.onload = script.onerror = ()=>{clearTimeout(timer);resolve();};
                 document.head.append(script);
             });
-            const end=window.SystLoading?.begin(document.getElementById('auth-header-container'),'profile');
-            const user = await Auth.restoreSession().finally(()=>end?.());
+            const user = await Auth.restoreSession();
             renderHeaderAuth(user);
             if (user) {
-                const upgradeAvatar = md5Ready.then(() => {
+                md5Ready.then(() => {
                     if (Auth.getToken() && typeof window.md5 === 'function') renderHeaderAuth(user);
                 });
-                if(window.SystBoot?.pending)await upgradeAvatar;
             }
         }
     }
     document.addEventListener('DOMContentLoaded', () => {
-        const task=initializeAuth();
-        if(window.SystBoot?.pending)window.SystBoot.track('auth',task);
-        else task.catch(error=>console.warn('[Syst auth]',error));
+        initializeAuth().catch(error=>console.warn('[Syst auth]',error));
     });
 })();
