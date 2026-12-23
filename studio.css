@@ -44,3 +44,80 @@
   .header,.header.is-scrolled,.nav-mobile,.btn-outline,.menu-btn,.btn-login{background:#fae6ce}
   .btn.btn-primary{background:#772238}.hero .btn.btn-outline{background:#183c37}
 }
+
+
+/* Authenticated header: matches the existing Syst glass navigation. */
+.header #auth-header-container .user-profile-badge {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 5px 6px 5px 7px;
+  border: 1px solid #516a604f;
+  border-radius: 16px;
+  background: rgba(255,250,238,.68);
+  color: #123a34;
+  box-shadow: var(--glass-rim);
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+.header .user-profile-badge > span {
+  display: block;
+  min-width: 0;
+  max-width: 128px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header .user-profile-badge > span strong { font-weight: 800; }
+.header .user-profile-badge .user-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border: 1px solid rgba(15,61,58,.18);
+  border-radius: 50%;
+  background: #17463d;
+  color: #fff9ef;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+.header .user-profile-badge .user-avatar img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.header .user-profile-badge .btn-logout {
+  appearance: none;
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid rgba(108,21,30,.22);
+  border-radius: 10px;
+  background: rgba(108,21,30,.075);
+  color: #6c151e;
+  font: 800 12px/1.2 var(--font-main,system-ui,sans-serif);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.header .user-profile-badge .btn-logout:hover { background: #6c151e; color: #fff9ef; }
+.header .user-profile-badge .btn-logout:focus-visible { outline: 2px solid #6c151e; outline-offset: 2px; }
+@media (min-width:821px) and (max-width:1150px) {
+  .header-container:has(.user-profile-badge) { gap: 12px; padding-inline: 18px; }
+  .header-container:has(.user-profile-badge) .nav-list { gap: 16px; }
+  .header .user-profile-badge > span { max-width: 94px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .header .user-profile-badge .btn-logout { transition: none; }
+}
+@media (prefers-reduced-transparency:reduce) {
+  .header #auth-header-container .user-profile-badge { background: #fae6ce; }
+}
