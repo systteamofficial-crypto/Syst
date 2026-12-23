@@ -50,28 +50,41 @@ function visibleImages(){
  return [...document.querySelectorAll('body > header img,.hero img')]
   .filter(img=>!img.classList.contains('seasonal-decoration')&&Boolean(img.getAttribute('src')||img.getAttribute('srcset')));
 }
+async function stableHero(){
+ const hero=document.querySelector('.hero'),scene=document.getElementById('hero-scene');
+ let previous='',stable=0;
+ for(let n=0;n<24&&isPending();n++){
+  await frame();
+  const h=hero?.getBoundingClientRect(),s=scene?.getBoundingClientRect();
+  const key=[h?.width,h?.height,s?.width,s?.height].map(v=>Math.round((v||0)*10)).join(',');
+  stable=key===previous?stable+1:0;previous=key;
+  if(stable>=3)return true;
+ }
+ return false;
+}
 async function prepare(){
  try{
-  // Deferred scripts run after the document has been parsed.
   if(!await waitUntil(()=>window.SystBootStylesReady?.(),12000)){
    failed=true;clearTimeout(window.__systBootDeadline);window.SystBootFail?.();return;
   }
-  await frame();await frame();
-  if(!isPending())return;
   const sceneReady=await waitUntil(()=>Boolean(window.SystHeroScene)||document.querySelector('#hero-scene[data-fallback="true"]')||!document.querySelector('#hero-scene'),4000);
   if(!isPending())return;
   let degraded=!sceneReady;
   if(!sceneReady)root.dataset.systScene='fallback';
-  if(window.SystHeroScene){
-   try{if(!window.SystHeroScene.warmUp()){degraded=true;root.dataset.systScene='fallback';}}
-   catch(error){degraded=true;root.dataset.systScene='fallback';console.warn('[Syst boot] Hero:',error);}
+  // Give the initial seasonal scene a short opportunity to finish preparing.
+  // Slow clock requests never hold the page indefinitely.
+  if(await waitUntil(()=>Boolean(window.SystSeasonalInitial),1000)){
+   await Promise.race([window.SystSeasonalInitial,delay(2500)]);
   }
-  // Only the initial visual surface participates. API and below-fold media stay independent.
+  if(!isPending())return;
   const images=visibleImages();
   const assets=Promise.all(images.map(imageReady));
-  const fonts=document.fonts?.ready||Promise.resolve();
-  await Promise.race([Promise.all([assets,fonts]),delay(6000)]);
+  await Promise.race([Promise.all([assets,document.fonts?.ready||Promise.resolve()]),delay(4000)]);
   if(!isPending())return;
+  // Keep the chosen typography stable if the optional font arrives later.
+  const manropeLoaded=document.fonts&&[...document.fonts].some(font=>
+   font.family.replace(/['"]/g,'').toLowerCase()==='manrope'&&font.status==='loaded');
+  if(!manropeLoaded)root.dataset.systHeroFont='system';
   for(const img of images){
    if(!img.complete){
     degraded=true;img.style.visibility='hidden';
@@ -79,6 +92,13 @@ async function prepare(){
     img.addEventListener('load',show);img.addEventListener('error',show);
     if(img.complete)show();
    }
+  }
+  if(!await stableHero())degraded=true;
+  if(!isPending())return;
+  // Resize and draw using the final hero dimensions, after fonts and theme.
+  if(window.SystHeroScene){
+   try{if(!window.SystHeroScene.warmUp()){degraded=true;root.dataset.systScene='fallback';}}
+   catch(error){degraded=true;root.dataset.systScene='fallback';console.warn('[Syst boot] Hero:',error);}
   }
   await frame();await frame();
   finish(degraded?'partial':'ready');

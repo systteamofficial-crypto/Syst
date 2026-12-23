@@ -121,3 +121,18 @@
 @media (prefers-reduced-transparency:reduce) {
   .header #auth-header-container .user-profile-badge { background: #fae6ce; }
 }
+
+
+/* Keep the hero geometry independent of late canvas and seasonal content. */
+.hero .hero-content{position:relative;min-width:0}
+html[data-seasonal] .hero .hero-content::after{
+ position:absolute;inset-inline-start:0;inset-block-start:calc(100% + 14px);
+ margin:0;white-space:normal;max-width:100%;pointer-events:none
+}
+.hero .stage .hero-scene{overflow:hidden}
+.hero .stage .hero-scene canvas{
+ position:absolute;inset:0;display:block;width:100% !important;height:100% !important
+}
+html[data-syst-hero-font="system"] .hero .hero-content{
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}

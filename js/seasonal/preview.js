@@ -14,10 +14,45 @@ function showFallback(){if(!fallback){const stage=document.querySelector('.hero 
 function reset(){delete root.dataset.seasonal;delete root.dataset.seasonalRender;active='default';renderMode='default';lastError=null;fallback?.remove();fallback=null;clearDecorations();window.SystHeroScene?.clearSeasonal();window.SystHeroScene?.setSeasonalFallback?.(false);}
 
 function cancelPending(){token++;reset();}
-async function setTheme(theme){if(!['default','christmas','new-year'].includes(theme))throw new RangeError('Unknown theme');if(theme===active&&(renderMode==='webgl'||theme==='default'||forceFallback))return true;const generation=++token;if(theme==='default'){reset();return true;}
-const changed=active!==theme;active=theme;root.dataset.seasonal=theme;if(changed){decorate();}showFallback();
-if(forceFallback)return true;
-try{if(location.protocol==='file:')throw Error('Abra por HTTP para ativar WebGL e relógio externo.');await loadRenderer();if(generation!==token)return false;if(!window.SystHeroScene)throw Error('WebGL unavailable');const ok=await window.SystHeroScene.setSeasonal(window.SystChristmasRenderer,theme,atmosphere);if(generation!==token)return false;if(!ok)throw Error('Scene cancelled');window.SystHeroScene.setSeasonalTheme(theme);window.SystHeroScene.setSeasonalEffects(effects);if(atmosphere)window.SystHeroScene.setSeasonalAtmosphere(atmosphere);active=theme;renderMode='webgl';lastError=null;root.dataset.seasonalRender='webgl';window.SystHeroScene.setSeasonalFallback?.(false);return generation===token&&renderMode==='webgl';}catch(err){if(generation!==token)return false;lastError=String(err?.message||err);console.warn('[Syst seasonal] Fallback natalino ativo:',err);window.SystHeroScene?.clearSeasonal();showFallback();return false;}}
+async function setTheme(theme){
+ if(!['default','christmas','new-year'].includes(theme))throw new RangeError('Unknown theme');
+ if(theme===active&&(renderMode==='webgl'||theme==='default'||forceFallback))return true;
+ const generation=++token;
+ if(theme==='default'){reset();return true;}
+ // Keep the current scene visible while the replacement prepares.
+ const commit=(mode)=>{
+  if(generation!==token)return false;
+  const changed=active!==theme;
+  active=theme;root.dataset.seasonal=theme;
+  if(changed)decorate();
+  if(mode==='fallback')showFallback();
+  else{
+   fallback?.remove();fallback=null;renderMode='webgl';
+   root.dataset.seasonalRender='webgl';
+   window.SystHeroScene?.setSeasonalFallback?.(false);
+  }
+  return true;
+ };
+ if(forceFallback){commit('fallback');return true;}
+ try{
+  if(location.protocol==='file:')throw Error('Abra por HTTP para ativar WebGL e relógio externo.');
+  await loadRenderer();if(generation!==token)return false;
+  if(!window.SystHeroScene)throw Error('WebGL unavailable');
+  const ok=await window.SystHeroScene.setSeasonal(window.SystChristmasRenderer,theme,atmosphere);
+  if(generation!==token)return false;
+  if(!ok)throw Error('Scene cancelled');
+  window.SystHeroScene.setSeasonalTheme(theme);
+  window.SystHeroScene.setSeasonalEffects(effects);
+  if(atmosphere)window.SystHeroScene.setSeasonalAtmosphere(atmosphere);
+  lastError=null;return commit('webgl');
+ }catch(err){
+  if(generation!==token)return false;
+  lastError=String(err?.message||err);
+  console.warn('[Syst seasonal] Fallback natalino ativo:',err);
+  window.SystHeroScene?.clearSeasonal();
+  commit('fallback');return false;
+ }
+}
 window.SystSeasonalPreview={setTheme,cancelPending,setEffects(value){if(!value)return;if(typeof value.fallback==='boolean'&&forceFallback!==value.fallback){forceFallback=value.fallback;if(active!=='default'){if(forceFallback){token++;window.SystHeroScene?.clearSeasonal();showFallback();}else setTheme(active);}}for(const k of ['dof','parallax','droplets','particles','motion'])if(Number.isFinite(value[k]))effects[k]=Math.max(0,Math.min(1,value[k]));for(const k of ['reflections','bloom'])if(Number.isFinite(value[k]))effects[k]=Math.max(0,Math.min(1,value[k]));window.SystHeroScene?.setSeasonalEffects(effects);},setLighting(value){window.SystHeroScene?.setSeasonalLighting(value);},setAtmosphere(value){atmosphere=value;window.SystHeroScene?.setSeasonalAtmosphere(value);},get theme(){return active;},get renderMode(){return renderMode;},get error(){return lastError;}};
 window.addEventListener('syst:seasonal-error',e=>{token++;if(active!=='default'){lastError=String(e.detail?.message||'WebGL indisponível');showFallback();}});
 })();
