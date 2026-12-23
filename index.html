@@ -7,7 +7,7 @@
 
     <!-- Critical startup skeleton: independent of external CSS and JavaScript. -->
     <script>
-    (()=>{const root=document.documentElement;root.dataset.systBoot='loading';window.__systBootDeadline=setTimeout(()=>{if(window.SystBoot){window.SystBoot.finish('timeout');return;}delete root.dataset.systBoot;for(const el of document.querySelectorAll('[data-syst-boot-inert]')){el.inert=false;el.removeAttribute('data-syst-boot-inert');}},6000);})();
+    document.documentElement.dataset.systBoot='loading';
     </script>
     <style>
     #syst-boot{display:none;box-sizing:border-box;position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:#f5dabf;color:#173d35;font:600 15px/1.4 system-ui,sans-serif;opacity:1;transition:opacity .28s ease;--boot-block:#c1a89055;--boot-bright:#fff4df99;--boot-dark:var(--season-dark,#092f2c);--boot-green:var(--season-green,#215850)}
@@ -31,6 +31,35 @@
     @keyframes boot-shimmer{to{background-position:-140% 0}}
     @media(max-width:820px){.boot-shell{width:calc(100% - 36px)}.boot-links{display:none}.boot-nav{height:64px}.boot-hero-grid{min-height:80svh;grid-template-columns:1fr;gap:25px;padding:54px 0 65px}.boot-art{height:240px}.boot-copy>.boot-shape:nth-child(2),.boot-copy>.boot-shape:nth-child(3){height:42px}.boot-status{max-width:calc(100% - 24px);font-size:12px;gap:10px}}
     @media(prefers-reduced-motion:reduce){#syst-boot{transition:none}.boot-shape{animation:none}}
+    /* Critical reviews skeleton, independent of cached or seasonal CSS. */
+#reviews-summary[aria-busy="true"] :is(.reviews-average,.reviews-stars,.reviews-count),
+.review-skeleton-card span {
+  color: transparent;
+  border-radius: 7px;
+  background: linear-gradient(105deg,transparent 22%,#fff5e5 49%,transparent 75%) 200% 0/250% 100%,#e4d5bd;
+  animation: review-shimmer 1.8s linear infinite;
+}
+.review-skeleton-card {
+  display: grid;
+  align-content: center;
+  gap: 13px;
+  min-height: 150px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 18px;
+  background: rgba(255,250,243,.36);
+}
+.review-skeleton-card span {display:block;height:13px;width:100%}
+.review-skeleton-card span:first-child {width:42%;height:16px}
+.review-skeleton-card span:nth-child(3) {width:82%}
+.review-skeleton-card span:last-child {width:34%;height:11px}
+.reviews-load-error {grid-column:1/-1}
+.reviews-load-error .btn {margin-top:12px}
+@media(prefers-reduced-motion:reduce){
+  #reviews-summary[aria-busy="true"] :is(.reviews-average,.reviews-stars,.reviews-count),
+  .review-skeleton-card span {animation:none}
+}
+    @keyframes review-shimmer{to{background-position:-150% 0}}
     </style>
 
     <!-- SEO técnico e validação de propriedade -->
@@ -128,10 +157,10 @@
 
     <!-- MD5 é necessário apenas para contas autenticadas (carregamento sob demanda em app.js). -->
 <link rel="stylesheet" href="studio.css?v=20261223-auth">
-<link rel="stylesheet" href="js/seasonal/christmas.css?v=2.4.0">
+<link rel="stylesheet" href="js/seasonal/christmas.css?v=2.6.0">
 <link rel="stylesheet" href="js/vendor/lenis.css">
 <link rel="preload" href="js/vendor/three.min.js" as="script">
-<script defer src="js/seasonal/loading.js?v=2.5.0"></script>
+<script defer src="js/seasonal/loading.js?v=2.6.0"></script>
 <script defer src="js/vendor/three.min.js"></script>
 <script defer src="js/three-scene.js?v=2.1.0"></script>
 <script defer src="js/seasonal/preview.js?v=2.5.0"></script>
@@ -148,6 +177,20 @@
         </div>
         <div class="boot-status"><span id="syst-boot-message" role="status" aria-live="polite">Preparando a experiência Syst Team…</span><button id="syst-boot-skip" type="button" hidden>Entrar agora</button></div>
     </div>
+    <script>
+    (() => {
+        const root=document.documentElement, overlay=document.getElementById('syst-boot'), skip=document.getElementById('syst-boot-skip');
+        const release=reason=>{
+            if(root.dataset.systBoot!=='loading')return;
+            if(window.SystBoot){window.SystBoot.finish(reason);return;}
+            clearTimeout(window.__systBootDeadline);clearTimeout(window.__systBootSkipTimer);
+            delete root.dataset.systBoot;root.dataset.systBootResult=reason;overlay.remove();
+        };
+        window.__systBootDeadline=setTimeout(()=>release('timeout'),6000);
+        window.__systBootSkipTimer=setTimeout(()=>{if(root.dataset.systBoot==='loading')skip.hidden=false;},2000);
+        skip.addEventListener('click',()=>release('skipped'),{once:true});
+    })();
+    </script>
     <a class="skip" href="#principal">Pular para o conteúdo</a>
 
     <!-- 1. CABEÇALHO -->
@@ -767,7 +810,7 @@ solution = build_solution(<span class="token-string">"Sua visão"</span>)</code>
     <script defer src="js/motion.js?v=2.5.0"></script><script defer src="js/glass.js"></script><script defer src="js/quote.js"></script>
     
     <script defer src="app.js?v=2.4.0"></script>
-    <script defer src="js/reviews.js?v=2.4.0"></script>
+    <script defer src="js/reviews.js?v=2.6.0"></script>
     <script>
         // Script para cópia do telefone
         (() => {

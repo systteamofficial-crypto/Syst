@@ -16,16 +16,23 @@
         if (token) headers.set('Authorization', `Bearer ${token}`);
         if (options.body) headers.set('Content-Type', 'application/json');
 
-        const response = await fetch(`${API}${path}`, {
-            ...options, headers, cache: 'no-store', credentials: 'omit', signal: options.signal || (typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined)
-        });
-        const body = await response.json().catch(() => ({}));
-        if (!response.ok) {
-            const error = new Error(body?.error?.message || 'Não foi possível carregar as avaliações.');
-            error.status = response.status;
-            throw error;
+        const { timeout = 15000, auth, ...fetchOptions } = options;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeout);
+        try {
+            const response = await fetch(`${API}${path}`, {
+                ...fetchOptions, headers, cache: 'no-store', credentials: 'omit', signal: controller.signal
+            });
+            const body = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                const error = new Error(body?.error?.message || 'Não foi possível carregar as avaliações.');
+                error.status = response.status;
+                throw error;
+            }
+            return body;
+        } finally {
+            clearTimeout(timer);
         }
-        return body;
     }
 
     function formatDate(value) {
@@ -102,8 +109,7 @@
         $('#reviews-summary-stars').setAttribute('aria-label', 'Carregando nota média');
         $('#reviews-count').textContent = 'Carregando avaliações...';
         try {
-            const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(60000) : undefined;
-            const result = await request('/reviews', { auth: false, signal });
+            const result = await request('/reviews', { auth: false, timeout: 60000 });
             if (!Array.isArray(result.data)) throw new Error('Resposta inválida de avaliações.');
             renderReviews(result.data);
             updateSummary(result.meta || {});
@@ -174,9 +180,11 @@
         });
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function init() {
         // Start independent requests in the background; never gate navigation or first paint.
         void loadPublicReviews();
         initReviewForm().catch(error => console.warn('[Syst reviews]', error));
-    }, { once: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+    else init();
 })();
