@@ -33,10 +33,10 @@
             window.systLenis = lenis;
         }
 
-     if (!reducedMotion) {
+     if (!reducedMotion && !document.documentElement.dataset.systBootResult) {
             // Hero entrance: simple, short and limited to the first viewport.
             const hero = document.querySelector('.hero');
-            if (hero && !window.SystBoot?.pending) {
+            if (hero && !document.documentElement.dataset.systBootResult && !window.SystBoot?.pending) {
                 const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
                 intro.from('.hero-content .badge', { y: 18, opacity: 0, duration: 0.55 })
                     .from('.hero-title', { y: 42, opacity: 0, duration: 0.85 }, '-=0.2')

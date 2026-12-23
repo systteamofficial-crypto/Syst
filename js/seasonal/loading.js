@@ -14,11 +14,11 @@ function begin(el,kind='card'){
 window.SystLoading={begin};
 if(root.dataset.systBoot!=='loading')return;
 const locked=[];
-let finished=false;
+let finished=false,failed=false;
 const isPending=()=>!finished&&root.dataset.systBoot==='loading';
 function finish(reason='ready'){
- if(!isPending())return;
- finished=true;clearTimeout(window.__systBootDeadline);clearTimeout(window.__systBootSkipTimer);
+ if(!isPending()||!window.SystBootStylesReady?.())return;
+ finished=true;clearTimeout(window.__systBootDeadline);
  for(const el of locked){el.inert=false;el.removeAttribute('data-syst-boot-inert');}
  const overlay=document.getElementById('syst-boot');
  const focused=overlay?.contains(document.activeElement);
@@ -26,46 +26,70 @@ function finish(reason='ready'){
  overlay?.setAttribute('aria-hidden','true');if(overlay)overlay.inert=true;
  if(focused){const target=document.getElementById('principal');target?.setAttribute('tabindex','-1');target?.focus({preventScroll:true});}
  const remove=()=>{if(root.dataset.systBoot==='revealing')delete root.dataset.systBoot;overlay?.remove();};
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)remove();else{overlay?.addEventListener('transitionend',remove,{once:true});setTimeout(remove,400);}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)remove();
+ else{overlay?.addEventListener('transitionend',remove,{once:true});setTimeout(remove,400);}
  window.dispatchEvent(new CustomEvent('syst:boot-ready',{detail:{reason}}));
 }
-window.SystBoot={finish,get pending(){return isPending();}};
-function waitForImage(img){
+window.SystBoot={finish,get pending(){return isPending();},get failed(){return failed;}};
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+async function waitUntil(check,limit){
+ const end=performance.now()+limit;
+ while(isPending()&&!check()&&performance.now()<end)await delay(50);
+ return Boolean(check());
+}
+function imageReady(img){
  return new Promise(resolve=>{
-  let settled=false;
-  const complete=()=>{if(settled)return;settled=true;img.removeEventListener('load',complete);img.removeEventListener('error',complete);if(img.naturalWidth&&typeof img.decode==='function')Promise.resolve().then(()=>img.decode()).catch(()=>{}).then(resolve);else resolve();};
-  img.addEventListener('load',complete);img.addEventListener('error',complete);
-  if(img.complete)complete();
+  const done=()=>{img.removeEventListener('load',done);img.removeEventListener('error',done);
+   if(img.naturalWidth&&img.decode)img.decode().catch(()=>{}).then(resolve);else resolve();};
+  img.addEventListener('load',done);img.addEventListener('error',done);
+  if(img.complete)done();
  });
 }
+function visibleImages(){
+ return [...document.querySelectorAll('body > header img,.hero img')]
+  .filter(img=>!img.classList.contains('seasonal-decoration')&&Boolean(img.getAttribute('src')||img.getAttribute('srcset')));
+}
 async function prepare(){
- if(!isPending())return;
  try{
-  // Let the skeleton paint even on a warm cache. Only initial header/hero
-  // assets count; remote, seasonal, below-fold and API work is independent.
-  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  // Deferred scripts run after the document has been parsed.
+  if(!await waitUntil(()=>window.SystBootStylesReady?.(),12000)){
+   failed=true;clearTimeout(window.__systBootDeadline);window.SystBootFail?.();return;
+  }
+  await frame();await frame();
   if(!isPending())return;
-  const images=[...document.querySelectorAll('body > header img,.hero img')].filter(img=>{
-   if(img.loading==='lazy'||img.classList.contains('seasonal-decoration'))return false;
-   const src=img.currentSrc||img.getAttribute('src')||img.getAttribute('srcset');
-   if(!src)return false;
-   try{return new URL(src,document.baseURI).origin===location.origin;}catch{return false;}
-  });
-  await Promise.race([
-   Promise.all([document.fonts?.ready||Promise.resolve(),...images.map(waitForImage)]),
-   new Promise(resolve=>setTimeout(resolve,1200))
-  ]);
+  const sceneReady=await waitUntil(()=>Boolean(window.SystHeroScene)||document.querySelector('#hero-scene[data-fallback="true"]')||!document.querySelector('#hero-scene'),4000);
   if(!isPending())return;
-  try{window.SystHeroScene?.warmUp?.();}catch(error){console.warn('[Syst boot] Hero warm-up:',error);}
-  await new Promise(resolve=>setTimeout(()=>requestAnimationFrame(resolve),180));
-  if(isPending())finish('ready');
- }catch(error){console.warn('[Syst boot] Startup degraded:',error);finish('partial');}
+  let degraded=!sceneReady;
+  if(!sceneReady)root.dataset.systScene='fallback';
+  if(window.SystHeroScene){
+   try{if(!window.SystHeroScene.warmUp()){degraded=true;root.dataset.systScene='fallback';}}
+   catch(error){degraded=true;root.dataset.systScene='fallback';console.warn('[Syst boot] Hero:',error);}
+  }
+  // Only the initial visual surface participates. API and below-fold media stay independent.
+  const images=visibleImages();
+  const assets=Promise.all(images.map(imageReady));
+  const fonts=document.fonts?.ready||Promise.resolve();
+  await Promise.race([Promise.all([assets,fonts]),delay(6000)]);
+  if(!isPending())return;
+  for(const img of images){
+   if(!img.complete){
+    degraded=true;img.style.visibility='hidden';
+    const show=()=>{img.style.removeProperty('visibility');img.removeEventListener('load',show);img.removeEventListener('error',show);};
+    img.addEventListener('load',show);img.addEventListener('error',show);
+    if(img.complete)show();
+   }
+  }
+  await frame();await frame();
+  finish(degraded?'partial':'ready');
+ }catch(error){
+  console.warn('[Syst boot]',error);
+  if(window.SystBootStylesReady?.())finish('partial');
+  else{failed=true;window.SystBootFail?.();}
+ }
 }
-function start(){
- if(!isPending())return;
- for(const el of document.querySelectorAll('body > header,body > main,body > footer,body > .skip')){if(!el.inert){el.inert=true;el.setAttribute('data-syst-boot-inert','');locked.push(el);}}
- // Let the deferred visual modules initialize; never await their network requests.
- setTimeout(prepare,0);
+for(const el of document.querySelectorAll('body > header,body > main,body > footer,body > .skip')){
+ if(!el.inert){el.inert=true;el.setAttribute('data-syst-boot-inert','');locked.push(el);}
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+void prepare();
 })();

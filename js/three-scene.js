@@ -3,7 +3,7 @@ const THREE = window.THREE;
 
 const host = document.querySelector('#hero-scene');
 
-if (host) {
+if (host && document.documentElement.dataset.systScene!=='fallback') {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const lowPowerDevice = (navigator.hardwareConcurrency || 8) <= 4;
     let renderer;
@@ -425,10 +425,11 @@ if (host) {
             },
             clearSeasonal,
             warmUp() {
-                if(disposed||contextLost||seasonalFallback)return;
-                resize();if(!lastWidth||!lastHeight)return;
+                if(disposed||contextLost||seasonalFallback)return false;
+                resize();if(!lastWidth||!lastHeight)return false;
                 if(seasonalScene)seasonalScene.render(reducedMotion?0:elapsed,easedX,easedY,readHeroScroll(),reducedMotion);
                 else {renderer.compile(scene,camera);renderer.render(scene,camera);}
+                return true;
             },
             setSeasonalFallback(enabled) { seasonalFallback=Boolean(enabled);syncRendering();if(active&&!seasonalFallback)renderFrame(); },
             setDiagnostics(enabled) { diagnostics=Boolean(enabled);resetMetrics();if (diagnostics&&reducedMotion) window.dispatchEvent(new CustomEvent('syst:seasonal-metrics',{detail:{reduced:true}})); },
