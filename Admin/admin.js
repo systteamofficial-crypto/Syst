@@ -41,12 +41,13 @@ function item(tag, text, style) {
   if (style) node.className = style;
   return node;
 }
+function personal(tag,text,style) { const node=item(tag,text,style); node.setAttribute('data-no-i18n',''); return node; }
 function card(review) {
   const box = document.createElement('article');
   const date = new Date(review.createdAt).toLocaleDateString('pt-BR');
   box.append(item('p', labels[review.status] + ' · ' + review.rating + '/5 · ' + date, 'meta'),
-    item('h3',review.title || review.author),item('p',review.author + ' · ' + review.email,'meta'),
-    item('p',review.comment));
+    personal('h3',review.title || review.author),personal('p',review.author + ' · ' + review.email,'meta'),
+    personal('p',review.comment));
   const actions = item('div','','actions');
   for (const [status,label] of [['approved','Aprovar'],['rejected',review.status === 'approved' ? 'Desativar sem prazo' : 'Rejeitar']]) {
     if (status === review.status) continue;
@@ -130,10 +131,10 @@ function accountCard(account) {
   const box = item('article','');
   const deleting = account.action === 'delete';
   const state = deleting ? 'Exclusão agendada' : account.action ? 'Suspensa' : 'Ativa';
-  box.append(item('p',state,'overline'),item('h3',account.first_name+' '+account.last_name),item('p',account.email));
+  box.append(item('p',state,'overline'),personal('h3',account.first_name+' '+account.last_name),personal('p',account.email));
   const path = '/accounts/'+encodeURIComponent(account.id);
   if (account.action) {
-    box.append(item('p',account.severity+' · '+account.reason),
+    box.append(personal('p',account.severity+' · '+account.reason),
       item('p',(deleting ? 'Exclusão definitiva em ' : 'Suspensa até ')+new Date(account.until).toLocaleString('pt-BR')));
     const restore = item('button',deleting ? 'Reverter exclusão' : 'Reativar conta');
     restore.onclick = async () => {
