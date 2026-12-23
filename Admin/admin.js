@@ -5,11 +5,13 @@ const labels = {pending:'Pendente', approved:'Aprovada', rejected:'Rejeitada'};
 let token = '';
 let generation = 0;
 let offset = 0;
+let recoveryAccount = null;
 function lock(message = '') {
   token = '';
   offset = 0;
   generation++;
   el('list').replaceChildren();
+  clearRecovery();
   el('login').reset();
   el('desk').hidden = el('logout').hidden = true;
   el('gate').hidden = false;
@@ -28,7 +30,8 @@ async function api(path, method = 'GET', body) {
       throw Error('Sessão encerrada. Entre novamente.');
     }
     const messages = {401:'Senha incorreta.',403:'Origem sem permissão.',429:'Muitas tentativas. Aguarde antes de tentar novamente.',503:'Acesso administrativo indisponível.'};
-    throw Error(messages[response.status] || 'A operação falhou. Tente novamente.');
+    const recoveryError = path.startsWith('/password-recovery/') ? (await response.json().catch(() => null))?.error?.message : null;
+    throw Error(recoveryError || messages[response.status] || 'A operação falhou. Tente novamente.');
   }
   return response.status === 204 ? null : response.json();
 }
@@ -78,6 +81,11 @@ function card(review) {
 async function reload(note = '') {
   const id = ++generation;
   el('list').replaceChildren();
+  const recovery = el('section').value === 'recovery';
+  el('admin-toolbar').hidden = el('pagination').hidden = recovery;
+  el('recovery').hidden = !recovery;
+  clearRecovery();
+  if (recovery) { el('notice').textContent = note; return; }
   el('notice').textContent = 'Carregando…';
   try {
     const accounts = el('section').value === 'accounts';
@@ -187,3 +195,75 @@ function accountCard(account) {
   details.append(form); box.append(details);
   return box;
 }
+
+
+function clearRecoverySecrets() {
+  el('recovery-reset').reset();
+  el('recovery-password').type = el('recovery-confirmation').type = 'password';
+}
+function clearRecovery() {
+  recoveryAccount = null;
+  el('recovery-lookup').reset();
+  clearRecoverySecrets();
+  el('recovery-account').hidden = true;
+  for (const id of ['recovery-name','recovery-account-email','recovery-last','recovery-count','recovery-state']) el(id).textContent = '';
+}
+function showRecoveryAccount(account) {
+  recoveryAccount = account;
+  el('recovery-name').textContent = account.firstName + ' ' + account.lastName;
+  el('recovery-account-email').textContent = account.email;
+  el('recovery-last').textContent = account.lastResetAt ? new Date(account.lastResetAt).toLocaleString(window.SystI18n?.locale || 'pt-BR') : 'Nenhuma recuperação registrada';
+  el('recovery-count').textContent = String(account.resetCount || 0);
+  el('recovery-state').textContent = account.restricted ? 'Conta com restrições' : 'Ativa';
+  el('recovery-account').hidden = false;
+}
+el('recovery-show').onchange = event => {
+  const type = event.target.checked ? 'text' : 'password';
+  el('recovery-password').type = el('recovery-confirmation').type = type;
+};
+el('recovery-lookup').onsubmit = async event => {
+  event.preventDefault();
+  const id = ++generation;
+  const session = token;
+  const email = el('recovery-email').value.trim();
+  recoveryAccount = null;
+  el('recovery-account').hidden = true;
+  clearRecoverySecrets();
+  const button = event.currentTarget.querySelector('button');
+  button.disabled = true;
+  el('notice').textContent = 'Buscando conta…';
+  try {
+    const result = await api('/password-recovery/lookup', 'POST', {email});
+    if (id !== generation || session !== token || el('section').value !== 'recovery') return;
+    showRecoveryAccount(result.data);
+    el('notice').textContent = '';
+  } catch (error) { if (id === generation && session === token) message(error); }
+  finally { button.disabled = false; }
+};
+el('recovery-reset').onsubmit = async event => {
+  event.preventDefault();
+  if (!recoveryAccount || !token) return;
+  const account = recoveryAccount;
+  const id = generation;
+  const session = token;
+  const password = el('recovery-password').value;
+  const confirmation = el('recovery-confirmation').value;
+  const adminPassword = el('recovery-admin-password').value;
+  if (password !== confirmation) { el('notice').textContent = 'As novas senhas não coincidem.'; return; }
+  if (password.length < 10 || new TextEncoder().encode(password).length > 72) {
+    el('notice').textContent = 'Use uma senha de pelo menos 10 caracteres e no máximo 72 bytes.'; return;
+  }
+  if (!confirm('Redefinir a senha de ' + account.email + '? Todas as sessões anteriores serão encerradas.')) return;
+  const button = event.currentTarget.querySelector('button');
+  button.disabled = true;
+  el('recovery-lookup').querySelector('button').disabled = true;
+  clearRecoverySecrets();
+  el('notice').textContent = 'Redefinindo senha…';
+  try {
+    const result = await api('/password-recovery/' + encodeURIComponent(account.id), 'PATCH', {email: account.email, password, confirmation, adminPassword});
+    if (id !== generation || session !== token || el('section').value !== 'recovery') return;
+    showRecoveryAccount({...account, lastResetAt:result.data.lastResetAt, resetCount:account.resetCount+1});
+    el('notice').textContent = 'Senha redefinida. Todas as sessões anteriores foram encerradas.';
+  } catch (error) { if (id === generation && session === token) message(error); }
+  finally { button.disabled = false; el('recovery-lookup').querySelector('button').disabled = false; }
+};

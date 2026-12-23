@@ -4,11 +4,29 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://syst-server.onrender.com">
-<title>Administração · Syst Team</title><link rel="icon" href="../favicon.png"><link rel="stylesheet" href="admin.css"><script defer src="admin.js"></script>
-<link rel="stylesheet" href="/js/i18n.css?v=1"><script defer src="/js/i18n.js?v=1"></script>
+<title>Administração · Syst Team</title><link rel="icon" href="../favicon.png"><link rel="stylesheet" href="admin.css?v=2"><script defer src="admin.js?v=2"></script>
+<link rel="stylesheet" href="/js/i18n.css?v=1"><script defer src="/js/i18n.js?v=2"></script>
 </head>
 <body><header><a href="../"><img src="../assets/Syst_Logo.webp" width="40" height="40" alt="">Syst Team</a><span>Administração</span><button id="logout" hidden>Sair</button></header>
 <main><section id="gate"><div class="intro"><p class="overline">Área restrita</p><h1>Painel de<br><em>moderação.</em></h1><p>Revise as avaliações enviadas ao site da Syst Team.</p></div>
 <form id="login"><h2>Acesso administrativo</h2><label for="password">Senha</label><input id="password" type="password" required maxlength="1024" autocomplete="current-password"><button class="primary">Entrar no painel</button></form></section>
-<section id="desk" hidden><p class="overline">Moderação</p><h1>Administração</h1><label>Seção <select id="section"><option value="reviews">Avaliações</option><option value="accounts">Contas</option></select></label><div class="toolbar"><label for="filter">Exibir <select id="filter"><option value="pending">Pendentes</option><option value="approved">Aprovadas</option><option value="rejected">Rejeitadas / desativadas</option><option value="all">Todas</option></select></label><button id="refresh">Atualizar</button></div><div id="list"></div><nav class="actions" aria-label="Paginação"><button id="prev" disabled>Anterior</button><span id="page"></span><button id="next" disabled>Próxima</button></nav></section>
+<section id="desk" hidden><p class="overline">Moderação</p><h1>Administração</h1><label>Seção <select id="section"><option value="reviews">Avaliações</option><option value="accounts">Contas</option><option value="recovery">Recuperação de senha</option></select></label><div class="toolbar" id="admin-toolbar"><label for="filter">Exibir <select id="filter"><option value="pending">Pendentes</option><option value="approved">Aprovadas</option><option value="rejected">Rejeitadas / desativadas</option><option value="all">Todas</option></select></label><button id="refresh">Atualizar</button></div><section id="recovery" hidden aria-labelledby="recovery-heading">
+<h2 id="recovery-heading">Recuperação de senha</h2>
+<p>Localize uma conta pelo e-mail cadastrado para redefinir a senha. A senha anterior nunca é exibida.</p>
+<form id="recovery-lookup" class="recovery-lookup" autocomplete="off">
+<label for="recovery-email">E-mail da conta</label><input id="recovery-email" type="email" required maxlength="254" autocomplete="off" placeholder="nome@exemplo.com">
+<button type="submit" class="primary">Buscar conta</button>
+</form>
+<article id="recovery-account" hidden>
+<p class="overline">Conta encontrada</p><h3 id="recovery-name" data-no-i18n></h3><p id="recovery-account-email" data-no-i18n></p>
+<dl class="recovery-meta"><div><dt>Última recuperação</dt><dd id="recovery-last"></dd></div><div><dt>Recuperações registradas</dt><dd id="recovery-count"></dd></div><div><dt>Status da conta</dt><dd id="recovery-state"></dd></div></dl>
+<form id="recovery-reset" autocomplete="off">
+<h2>Definir nova senha</h2><p>Use pelo menos 10 caracteres. A redefinição encerra todas as sessões anteriores da conta e não altera suas restrições.</p>
+<label for="recovery-password">Nova senha</label><input id="recovery-password" type="password" required minlength="10" maxlength="72" autocomplete="new-password">
+<label for="recovery-confirmation">Confirmar nova senha</label><input id="recovery-confirmation" type="password" required minlength="10" maxlength="72" autocomplete="new-password">
+<label class="recovery-show"><input id="recovery-show" type="checkbox"> Mostrar nova senha</label>
+<label for="recovery-admin-password">Confirme sua senha administrativa</label><input id="recovery-admin-password" type="password" required maxlength="1024" autocomplete="current-password">
+<button type="submit" class="primary">Redefinir senha da conta</button>
+</form></article></section>
+<div id="list"></div><nav id="pagination" class="actions" aria-label="Paginação"><button id="prev" disabled>Anterior</button><span id="page"></span><button id="next" disabled>Próxima</button></nav></section>
 <p id="notice" role="status" aria-live="polite"></p></main></body></html>

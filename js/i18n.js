@@ -2,6 +2,31 @@
 (() => {
   'use strict';
   const dictionary = {
+"Recuperação de senha":["Password recovery","Recuperación de contraseña"],
+"Localize uma conta pelo e-mail cadastrado para redefinir a senha. A senha anterior nunca é exibida.":["Find an account by its registered email address to reset its password. The previous password is never displayed.","Busca una cuenta mediante su correo registrado para restablecer la contraseña. La contraseña anterior nunca se muestra."],
+"E-mail da conta":["Account email","Correo de la cuenta"],
+"Buscar conta":["Find account","Buscar cuenta"],
+"Conta encontrada":["Account found","Cuenta encontrada"],
+"Última recuperação":["Last recovery","Última recuperación"],
+"Recuperações registradas":["Recorded recoveries","Recuperaciones registradas"],
+"Status da conta":["Account status","Estado de la cuenta"],
+"Definir nova senha":["Set new password","Definir nueva contraseña"],
+"Use pelo menos 10 caracteres. A redefinição encerra todas as sessões anteriores da conta e não altera suas restrições.":["Use at least 10 characters. Resetting ends existing account sessions and does not change its restrictions.","Usa al menos 10 caracteres. El restablecimiento cierra las sesiones anteriores y no modifica las restricciones."],
+"Nova senha":["New password","Nueva contraseña"],
+"Confirmar nova senha":["Confirm new password","Confirmar nueva contraseña"],
+"Mostrar nova senha":["Show new password","Mostrar nueva contraseña"],
+"Confirme sua senha administrativa":["Confirm your admin password","Confirma tu contraseña administrativa"],
+"Redefinir senha da conta":["Reset account password","Restablecer contraseña de la cuenta"],
+"Nenhuma recuperação registrada":["No recovery recorded","Ninguna recuperación registrada"],
+"Conta com restrições":["Restricted account","Cuenta con restricciones"],
+"Buscando conta…":["Finding account…","Buscando cuenta…"],
+"As novas senhas não coincidem.":["The new passwords do not match.","Las nuevas contraseñas no coinciden."],
+"Use uma senha de pelo menos 10 caracteres e no máximo 72 bytes.":["Use at least 10 characters and at most 72 bytes.","Usa al menos 10 caracteres y como máximo 72 bytes."],
+"Redefinindo senha…":["Resetting password…","Restableciendo contraseña…"],
+"Senha redefinida. Todas as sessões anteriores foram encerradas.":["Password reset. All previous sessions have ended.","Contraseña restablecida. Todas las sesiones anteriores se han cerrado."],
+"Informe um e-mail válido.":["Enter a valid email address.","Introduce un correo válido."],
+"Nenhuma conta encontrada com esse e-mail.":["No account found with this email.","No se encontró ninguna cuenta con este correo."],
+"A senha administrativa de confirmação está incorreta.":["The admin confirmation password is incorrect.","La contraseña administrativa de confirmación es incorrecta."],
  "Serviços": [
   "Services",
   "Servicios"

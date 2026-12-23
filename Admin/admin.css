@@ -24,3 +24,5 @@ header button { color: #fff7e7; border-color: #91a79c; }
 #desk article { border-radius: 6px; }
 #desk button:disabled { cursor: default; }
 @media (max-width: 420px) { header { flex-wrap: wrap; height: auto; min-height: 64px; padding-block: 8px; } }
+
+#recovery{display:grid;gap:18px;max-width:790px}#recovery>p{color:#526259}#recovery .recovery-lookup{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px}#recovery .recovery-lookup label{grid-column:1/-1}#recovery-account{display:grid;gap:10px}#recovery-reset{margin-top:10px;background:#f8f6ef}#recovery-reset .recovery-show{display:flex;align-items:center;gap:8px;font-size:.9rem}#recovery-show{width:auto;accent-color:var(--ink)}.recovery-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;border-block:1px solid var(--line);padding:12px 0;margin:12px 0}.recovery-meta dt{font-size:.8rem;color:#526259}.recovery-meta dd{font-weight:600;margin:5px 0 0}@media(max-width:540px){#recovery .recovery-lookup{grid-template-columns:1fr}}
