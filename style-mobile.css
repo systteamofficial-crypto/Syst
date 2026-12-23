@@ -1456,7 +1456,8 @@ ul {
   opacity: 0;
 }
 
-.review-rating-input label:has(input:checked) span[aria-hidden] {
+.review-rating-input label:has(input:checked) span[aria-hidden],
+.review-rating-input label:has(~ label input:checked) span[aria-hidden] {
   background: rgba(245, 218, 191, .13);
   color: var(--color-cream);
 }
