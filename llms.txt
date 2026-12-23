@@ -1,0 +1,18 @@
+# Syst Team
+
+> A Syst Team é um time brasileiro de desenvolvimento que cria sites, interfaces e sistemas web.
+
+O time trabalha com sites responsivos, redesign de interfaces, sistemas modulares e integrações via API, com foco em experiência mobile, desempenho e qualidade.
+
+## Páginas oficiais
+
+- [Página inicial](https://systteam.com.br/): serviços, projetos, avaliações e contato.
+- [Equipe](https://systteam.com.br/team/): apresentação dos cofundadores.
+- [Murilo Ribeiro](https://systteam.com.br/team/murilo-ribeiro/): desenvolvedor e cofundador, também conhecido como RibasDEV22.
+- [Juliano S.](https://systteam.com.br/team/juliano/): cofundador, responsável pelo primeiro contato, alinhamento de expectativas e suporte.
+
+## Presença oficial
+
+- [GitHub da Syst Team](https://github.com/systteamofficial-crypto)
+- [Instagram da Syst Team](https://www.instagram.com/systteamm)
+- [Sitemap](https://systteam.com.br/sitemap.xml)

@@ -1,3 +1,4 @@
+# Syst Team — acesso para rastreadores
 User-agent: *
 Allow: /
 
