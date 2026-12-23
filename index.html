@@ -60,42 +60,58 @@
     <meta name="twitter:image" content="https://systteam.com.br/og-syst-team.png">
 
     <!-- Dados estruturados de organização e website. -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "Organization",
+      "@id": "https://systteam.com.br/#organization",
+      "name": "Syst Team",
+      "url": "https://systteam.com.br/",
+      "description": "Equipe independente de desenvolvimento digital, criação de sites, redesign de interfaces, sistemas modulares e integrações via API.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://systteam.com.br/Syst_Logo.png"
+      },
+      "sameAs": [
+        "https://github.com/systteamofficial-crypto",
+        "https://www.instagram.com/systteamm?lqvp=Y25sMTZlZXExNWQ4"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+55-67-9285-1922",
+        "contactType": "customer service",
+        "availableLanguage": "Portuguese"
+      },
+      "founder": [
         {
-          "@type": "Organization",
-          "@id": "https://systteam.com.br/#organization",
-          "name": "Syst Team",
-          "url": "https://systteam.com.br/",
-          "description": "Equipe independente de desenvolvimento digital, criação de sites, redesign de interfaces, sistemas modulares e integrações via API.",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://systteam.com.br/Syst_Logo.png"
-          },
-          "sameAs": [
-            "https://github.com/systteamofficial-crypto",
-            "https://www.instagram.com/systteamm?lqvp=Y25sMTZlZXExNWQ4"
-          ],
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+55-67-9285-1922",
-            "contactType": "customer service",
-            "availableLanguage": "Portuguese"
-          }
+          "@id": "https://systteam.com.br/team/murilo-ribeiro/#person"
         },
         {
-          "@type": "WebSite",
-          "@id": "https://systteam.com.br/#website",
-          "url": "https://systteam.com.br/",
-          "name": "Syst Team",
-          "inLanguage": "pt-BR",
-          "publisher": { "@id": "https://systteam.com.br/#organization" }
+          "@id": "https://systteam.com.br/team/juliano/#person"
+        }
+      ],
+      "member": [
+        {
+          "@id": "https://systteam.com.br/team/murilo-ribeiro/#person"
+        },
+        {
+          "@id": "https://systteam.com.br/team/juliano/#person"
         }
       ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://systteam.com.br/#website",
+      "url": "https://systteam.com.br/",
+      "name": "Syst Team",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://systteam.com.br/#organization"
+      }
     }
-    </script>
+  ]
+}</script>
 
     <meta name="description" content="A Syst Team desenvolve sites responsivos, redesigns de interfaces, sistemas modulares e integrações via API, com foco em experiência mobile, desempenho e qualidade.">
     <title>Syst Team | Criação de Sites, Redesign de Interfaces e Sistemas Web</title>
@@ -634,7 +650,7 @@ solution = build_solution(<span class="token-string">"Sua visão"</span>)</code>
                 <div class="section-header">
                     <span class="section-tag">Equipe</span>
                     <h2 class="section-title">Quem somos</h2>
-                    <p class="section-subtitle">Desenvolvedores independentes focados em eficiência e clareza técnica.</p>
+                    <p class="section-subtitle">A Syst Team nasceu da iniciativa de dois jovens empreendedores, Murilo Ribeiro e Juliano S., unidos pela criação de soluções digitais.</p>
                 </div>
 
                 <div class="about-grid">
@@ -643,7 +659,7 @@ solution = build_solution(<span class="token-string">"Sua visão"</span>)</code>
                             <img loading="eager" decoding="async" src="https://github.com/ribasdev22.png" alt="Murilo Ribeiro">
                         </div>
                         <h3 class="about-name">Murilo Ribeiro</h3>
-                        <p class="about-role">Desenvolvedor &amp; Código</p>
+                        <p class="about-role">Cofundador &amp; Desenvolvimento</p>
                         <p class="about-bio">Responsável pela criação, estruturação técnica e implementação de interfaces.</p>
                         <a class="project-link" href="/team/murilo-ribeiro/">Conhecer perfil de Murilo ↗</a>
                         <a class="project-link" href="https://github.com/ribasdev22" target="_blank" rel="noopener noreferrer">GitHub de Murilo ↗</a>
@@ -654,7 +670,7 @@ solution = build_solution(<span class="token-string">"Sua visão"</span>)</code>
                             <img loading="eager" decoding="async" src="assets/Juliano_pfp.webp" width="320" height="320" alt="Juliano S.">
                         </div>
                         <h3 class="about-name">Juliano S.</h3>
-                        <p class="about-role">Atendimento &amp; Relacionamento</p>
+                        <p class="about-role">Cofundador &amp; Atendimento</p>
                         <p class="about-bio">Responsável pelo primeiro contato, alinhamento de expectativas e suporte.</p>
                         <a class="project-link" href="/team/juliano/">Conhecer perfil de Juliano ↗</a>
                         <a class="project-link" href="https://instagram.com/jesko.xz" target="_blank" rel="noopener noreferrer">Instagram de Juliano ↗</a>
